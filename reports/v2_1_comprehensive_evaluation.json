@@ -1,0 +1,1216 @@
+{
+  "generated_at": "2026-12-27T03:59:45+00:00",
+  "model": {
+    "version": "v2.1",
+    "variant_name": "v2_1_deeplink_safe_no_urllen_platt",
+    "path": "models/phishing_model_v2_1.joblib",
+    "sha256": "d06008912802ca859876d770dcc84756f256e178d16515f8faf15c11a7538c36",
+    "unmodified_verified": true,
+    "n_features": 51,
+    "threshold": 0.9,
+    "calibrated_platt": true
+  },
+  "datasets": {
+    "phiusiil_heldout_test": {
+      "source": "UCI ML Repository #967 (PhiUSIIL Phishing URL Dataset)",
+      "csv_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+      "leakage_audit": {
+        "train_rows": 150119,
+        "cal_rows": 18765,
+        "val_thr_rows": 18765,
+        "test_rows": 46911,
+        "train_domains": 110249,
+        "cal_domains": 14775,
+        "val_thr_domains": 12730,
+        "test_domains": 34459,
+        "domain_overlap_train_test": 0,
+        "domain_overlap_cal_test": 0,
+        "domain_overlap_val_test": 0,
+        "url_overlap_any_with_test": 0
+      },
+      "schema_coverage": "51/51 (100.0%)",
+      "metrics": {
+        "n": 46911,
+        "threshold": 0.9,
+        "accuracy": 0.998593,
+        "precision": 0.998496,
+        "recall": 0.998195,
+        "f1": 0.998345,
+        "roc_auc": 0.999975,
+        "pr_auc": 0.99997,
+        "brier_score": 0.001444,
+        "ece": 0.001685,
+        "fpr": 0.001113,
+        "fnr": 0.001805,
+        "confusion_matrix": {
+          "tn": 26934,
+          "fp": 30,
+          "fn": 36,
+          "tp": 19911
+        }
+      },
+      "error_analysis": {
+        "false_positives": {
+          "count": 30,
+          "top_tlds": {
+            "com": 8,
+            "org": 4,
+            "in": 3,
+            "ru": 2,
+            "info": 2
+          },
+          "median_TotalRefs": 5.0,
+          "pct_HasExternalFormSubmit": 0.0667,
+          "pct_HasPasswordField": 0.2667,
+          "examples": [
+            {
+              "url": "https://www.listofcountriesoftheworld.com",
+              "tld": "com",
+              "prob": 0.999983,
+              "IsHTTPS": 1,
+              "TotalRefs": 2.0,
+              "ResourceCount": 7.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 2.0,
+                  "logit": 4.206
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 0.0,
+                  "logit": 1.244
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 0.0,
+                  "logit": 1.094
+                }
+              ]
+            },
+            {
+              "url": "https://www.riograndevirtual.com.br",
+              "tld": "br",
+              "prob": 0.99996,
+              "IsHTTPS": 1,
+              "TotalRefs": 1.0,
+              "ResourceCount": 16.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 1.0,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 1.0,
+                  "logit": 4.699
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 0.0,
+                  "logit": 1.377
+                },
+                {
+                  "feature": "HasSocialNet",
+                  "value": 0.0,
+                  "logit": 0.801
+                }
+              ]
+            },
+            {
+              "url": "https://www.discoverylife.com",
+              "tld": "com",
+              "prob": 0.999723,
+              "IsHTTPS": 1,
+              "TotalRefs": 2.0,
+              "ResourceCount": 5.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 2.0,
+                  "logit": 4.505
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 0.0,
+                  "logit": 0.935
+                },
+                {
+                  "feature": "HasSocialNet",
+                  "value": 0.0,
+                  "logit": 0.701
+                }
+              ]
+            },
+            {
+              "url": "https://www.acessoamazonas.com.br",
+              "tld": "br",
+              "prob": 0.999088,
+              "IsHTTPS": 1,
+              "TotalRefs": 27.0,
+              "ResourceCount": 17.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 1.0,
+              "top_drivers": [
+                {
+                  "feature": "HasSensitiveWord",
+                  "value": 1.0,
+                  "logit": 3.847
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 0.0,
+                  "logit": 1.425
+                },
+                {
+                  "feature": "HasSocialNet",
+                  "value": 0.0,
+                  "logit": 1.014
+                }
+              ]
+            },
+            {
+              "url": "https://www.davidpratt.info",
+              "tld": "info",
+              "prob": 0.997757,
+              "IsHTTPS": 1,
+              "TotalRefs": 3.0,
+              "ResourceCount": 3.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 3.0,
+                  "logit": 4.159
+                },
+                {
+                  "feature": "TLD",
+                  "value": "info",
+                  "logit": 1.128
+                },
+                {
+                  "feature": "HasSocialNet",
+                  "value": 0.0,
+                  "logit": 0.64
+                }
+              ]
+            },
+            {
+              "url": "https://www.democrat.or.th",
+              "tld": "th",
+              "prob": 0.995703,
+              "IsHTTPS": 1,
+              "TotalRefs": 3.0,
+              "ResourceCount": 4.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 3.0,
+                  "logit": 4.047
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 0.0,
+                  "logit": 0.951
+                },
+                {
+                  "feature": "ResourceCount",
+                  "value": 4.0,
+                  "logit": 0.647
+                }
+              ]
+            },
+            {
+              "url": "https://www.kitenet.net",
+              "tld": "net",
+              "prob": 0.99372,
+              "IsHTTPS": 1,
+              "TotalRefs": 14.0,
+              "ResourceCount": 6.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 0.0,
+                  "logit": 1.767
+                },
+                {
+                  "feature": "NoOfImage",
+                  "value": 0.0,
+                  "logit": 1.301
+                },
+                {
+                  "feature": "ResourceCount",
+                  "value": 6.0,
+                  "logit": 0.831
+                }
+              ]
+            },
+            {
+              "url": "https://www.romaniainterbelica.memoria.ro",
+              "tld": "ro",
+              "prob": 0.992921,
+              "IsHTTPS": 1,
+              "TotalRefs": 2.0,
+              "ResourceCount": 10.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 2.0,
+                  "logit": 3.873
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 0.0,
+                  "logit": 0.993
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 0.0,
+                  "logit": 0.988
+                }
+              ]
+            }
+          ]
+        },
+        "false_negatives": {
+          "count": 36,
+          "top_tlds": {
+            "com": 16,
+            "net": 3,
+            "de": 2,
+            "es": 2,
+            "coop": 1
+          },
+          "median_TotalRefs": 17.5,
+          "pct_IsHTTPS": 1.0,
+          "pct_HasSocialNet": 0.1667,
+          "examples": [
+            {
+              "url": "https://invision.gr/css/dhl/card.php",
+              "tld": "gr",
+              "prob": 0.000208,
+              "IsHTTPS": 1,
+              "TotalRefs": 35.0,
+              "ResourceCount": 39.0,
+              "HasSocialNet": 1.0,
+              "HasExternalFormSubmit": 1.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 35.0,
+                  "logit": -1.315
+                },
+                {
+                  "feature": "HasSocialNet",
+                  "value": 1.0,
+                  "logit": -1.294
+                },
+                {
+                  "feature": "HasDescription",
+                  "value": 1.0,
+                  "logit": -1.193
+                }
+              ]
+            },
+            {
+              "url": "https://airwickairconditioning.com.au/wp-includes/content/content.php",
+              "tld": "au",
+              "prob": 0.002,
+              "IsHTTPS": 1,
+              "TotalRefs": 69.0,
+              "ResourceCount": 39.0,
+              "HasSocialNet": 1.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 69.0,
+                  "logit": -2.051
+                },
+                {
+                  "feature": "HasSocialNet",
+                  "value": 1.0,
+                  "logit": -1.377
+                },
+                {
+                  "feature": "TLD",
+                  "value": "au",
+                  "logit": -1.013
+                }
+              ]
+            },
+            {
+              "url": "https://uverdnes.cz/",
+              "tld": "cz",
+              "prob": 0.002646,
+              "IsHTTPS": 1,
+              "TotalRefs": 13.0,
+              "ResourceCount": 6.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 100.0,
+                  "logit": -2.001
+                },
+                {
+                  "feature": "TLD",
+                  "value": "cz",
+                  "logit": -1.147
+                },
+                {
+                  "feature": "IsHTTPS",
+                  "value": 1.0,
+                  "logit": -1.027
+                }
+              ]
+            },
+            {
+              "url": "https://lalkitaab.com/",
+              "tld": "com",
+              "prob": 0.003141,
+              "IsHTTPS": 1,
+              "TotalRefs": 21.0,
+              "ResourceCount": 5.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 21.0,
+                  "logit": -2.239
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 100.0,
+                  "logit": -2.075
+                },
+                {
+                  "feature": "IsHTTPS",
+                  "value": 1.0,
+                  "logit": -0.946
+                }
+              ]
+            },
+            {
+              "url": "https://www.mateemask.net/",
+              "tld": "net",
+              "prob": 0.008928,
+              "IsHTTPS": 1,
+              "TotalRefs": 15.0,
+              "ResourceCount": 24.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 100.0,
+                  "logit": -1.787
+                },
+                {
+                  "feature": "TotalRefs",
+                  "value": 15.0,
+                  "logit": -0.935
+                },
+                {
+                  "feature": "ResourceCount",
+                  "value": 24.0,
+                  "logit": -0.832
+                }
+              ]
+            },
+            {
+              "url": "https://netex-24.net",
+              "tld": "net",
+              "prob": 0.040848,
+              "IsHTTPS": 1,
+              "TotalRefs": 15.0,
+              "ResourceCount": 40.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 75.0,
+                  "logit": -1.548
+                },
+                {
+                  "feature": "ResourceCount",
+                  "value": 40.0,
+                  "logit": -1.23
+                },
+                {
+                  "feature": "IsHTTPS",
+                  "value": 1.0,
+                  "logit": -0.668
+                }
+              ]
+            },
+            {
+              "url": "https://uniswap.vote/",
+              "tld": "vote",
+              "prob": 0.082836,
+              "IsHTTPS": 1,
+              "TotalRefs": 3.0,
+              "ResourceCount": 29.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 100.0,
+                  "logit": -2.302
+                },
+                {
+                  "feature": "HasDescription",
+                  "value": 1.0,
+                  "logit": -1.861
+                },
+                {
+                  "feature": "ResourceCount",
+                  "value": 29.0,
+                  "logit": -1.478
+                }
+              ]
+            },
+            {
+              "url": "https://whatuisapp.com/",
+              "tld": "com",
+              "prob": 0.12393,
+              "IsHTTPS": 1,
+              "TotalRefs": 6.0,
+              "ResourceCount": 7.0,
+              "HasSocialNet": 0.0,
+              "HasExternalFormSubmit": 0.0,
+              "HasPasswordField": 0.0,
+              "top_drivers": [
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 100.0,
+                  "logit": -2.35
+                },
+                {
+                  "feature": "HasCopyrightInfo",
+                  "value": 1.0,
+                  "logit": -1.124
+                },
+                {
+                  "feature": "IsHTTPS",
+                  "value": 1.0,
+                  "logit": -1.025
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hannousse_2021_independent": {
+      "source": "Hannousse & Yahiouche (2021), Mendeley Data DOI 10.17632/c2gw7fy2j4 (mirror: CHINMAYEEBHAT/Webpage-Phishing-detection)",
+      "csv_sha256": "21093e2902e5441c86a6daf95e86e7c332046e477fdf109a579d7bd81e586d6c",
+      "raw_rows": 11430,
+      "after_url_dedup": 11429,
+      "exact_url_overlap_with_phiusiil": 174,
+      "registrable_domain_overlap_with_phiusiil": 3148,
+      "strictly_disjoint_rows": 8281,
+      "disjoint_legitimate": 4307,
+      "disjoint_phishing": 3974,
+      "disjoint_unique_domains": 5633,
+      "mapped_features_count": 33,
+      "unmapped_features_nan_count": 18,
+      "schema_coverage_pct": 64.7,
+      "feature_mapping": {
+        "DomainLength": "exact (recomputed from URL via extract_v2_url_features)",
+        "IsDomainIP": "exact (recomputed from URL via extract_v2_url_features)",
+        "CharContinuationRate": "exact (recomputed from URL via extract_v2_url_features)",
+        "TLDLength": "exact (recomputed from URL via extract_v2_url_features)",
+        "NoOfSubDomain": "exact (recomputed from URL via extract_v2_url_features)",
+        "HasObfuscation": "exact (recomputed from URL via extract_v2_url_features)",
+        "NoOfObfuscatedChar": "exact (recomputed from URL via extract_v2_url_features)",
+        "ObfuscationRatio": "exact (recomputed from URL via extract_v2_url_features)",
+        "NoOfDegitsInURL": "exact (recomputed from URL via extract_v2_url_features)",
+        "DegitRatioInURL": "exact (recomputed from URL via extract_v2_url_features)",
+        "NoOfEqualsInURL": "exact (recomputed from URL via extract_v2_url_features)",
+        "NoOfQMarkInURL": "exact (recomputed from URL via extract_v2_url_features)",
+        "NoOfAmpersandInURL": "exact (recomputed from URL via extract_v2_url_features)",
+        "IsHTTPS": "exact (recomputed from URL via extract_v2_url_features)",
+        "DomainHyphens": "exact (recomputed from URL via extract_v2_url_features)",
+        "DomainDigits": "exact (recomputed from URL via extract_v2_url_features)",
+        "DomainEntropy": "exact (recomputed from URL via extract_v2_url_features)",
+        "HasSensitiveWord": "exact (recomputed from URL via extract_v2_url_features)",
+        "HasTitle": "mapped: 1 - empty_title",
+        "DomainTitleMatchScore": "mapped (inverted polarity): (1 - domain_in_title) * 100 [coarse binary proxy]",
+        "URLTitleMatchScore": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "HasFavicon": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "Robots": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "IsResponsive": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "NoOfURLRedirect": "mapped: nb_external_redirection > 0",
+        "NoOfSelfRedirect": "mapped: nb_redirection > 0 and nb_external_redirection == 0",
+        "HasDescription": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "NoOfPopup": "mapped proxy: popup_window [binary 0/1 in Hannousse]",
+        "NoOfiFrame": "mapped proxy: iframe [binary 0/1 in Hannousse]",
+        "HasExternalFormSubmit": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "HasSocialNet": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "HasSubmitButton": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "HasHiddenFields": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "HasPasswordField": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "Bank": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "Pay": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "Crypto": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "HasCopyrightInfo": "mapped proxy: domain_with_copyright",
+        "NoOfImage": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "NoOfCSS": "mapped proxy: nb_extCSS [external CSS only]",
+        "NoOfJS": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "NoOfSelfRef": "derived: round(nb_hyperlinks * ratio_intHyperlinks)",
+        "NoOfEmptyRef": "derived: round(nb_hyperlinks * ratio_nullHyperlinks) [always 0 in source CSV]",
+        "NoOfExternalRef": "derived: round(nb_hyperlinks * ratio_extHyperlinks)",
+        "TotalRefs": "derived: NoOfSelfRef + NoOfExternalRef",
+        "ExternalRefRatio": "derived: NoOfExternalRef / (TotalRefs + 1)",
+        "EmptyRefRatio": "derived: NoOfEmptyRef / (TotalRefs + NoOfEmptyRef + 1)",
+        "ResourceCount": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "TrustSignals": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "PasswordNoCopyright": "UNMAPPED -> NaN (not present in Hannousse 2021)",
+        "TLD": "exact (recomputed from URL via extract_v2_url_features)"
+      },
+      "production_gate_unable_to_assess": 8281,
+      "production_gate_unable_pct": 100.0,
+      "sample_missing_critical": [
+        "ResourceCount",
+        "HasSocialNet",
+        "HasDescription",
+        "HasFavicon",
+        "IsResponsive",
+        "HasPasswordField",
+        "HasExternalFormSubmit"
+      ],
+      "partial_schema_stress_test_metrics": {
+        "n": 8281,
+        "threshold": 0.9,
+        "accuracy": 0.655718,
+        "precision": 0.586186,
+        "recall": 0.960996,
+        "f1": 0.728191,
+        "roc_auc": 0.844733,
+        "pr_auc": 0.826784,
+        "brier_score": 0.344406,
+        "ece": 0.34042,
+        "fpr": 0.625958,
+        "fnr": 0.039004,
+        "confusion_matrix": {
+          "tn": 1611,
+          "fp": 2696,
+          "fn": 155,
+          "tp": 3819
+        }
+      },
+      "error_analysis": {
+        "false_positives": {
+          "count": 2696,
+          "top_tlds": {
+            "com": 1798,
+            "org": 186,
+            "ru": 102,
+            "net": 94,
+            "uk": 58
+          },
+          "median_TotalRefs": 63.0,
+          "pct_HasExternalFormSubmit": null,
+          "pct_HasPasswordField": null,
+          "examples": [
+            {
+              "url": "http://jokshet.carrotstown.com/t/2TalYpCZ",
+              "tld": "com",
+              "prob": 1.0,
+              "IsHTTPS": 0,
+              "TotalRefs": 0.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "IsHTTPS",
+                  "value": 0.0,
+                  "logit": 3.253
+                },
+                {
+                  "feature": "TotalRefs",
+                  "value": 0.0,
+                  "logit": 2.843
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 0.0,
+                  "logit": 0.877
+                }
+              ]
+            },
+            {
+              "url": "http://ww1.youmovieset.com",
+              "tld": "com",
+              "prob": 1.0,
+              "IsHTTPS": 0,
+              "TotalRefs": 0.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "IsHTTPS",
+                  "value": 0.0,
+                  "logit": 3.36
+                },
+                {
+                  "feature": "TotalRefs",
+                  "value": 0.0,
+                  "logit": 2.931
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 0.0,
+                  "logit": 0.885
+                }
+              ]
+            },
+            {
+              "url": "http://html.freebuddymovies.com/5/79/pics/55933/nude/188_c1848_01.html",
+              "tld": "com",
+              "prob": 1.0,
+              "IsHTTPS": 0,
+              "TotalRefs": 1.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "IsHTTPS",
+                  "value": 0.0,
+                  "logit": 3.055
+                },
+                {
+                  "feature": "TotalRefs",
+                  "value": 1.0,
+                  "logit": 2.427
+                },
+                {
+                  "feature": "NoOfDegitsInURL",
+                  "value": 17.0,
+                  "logit": 1.595
+                }
+              ]
+            },
+            {
+              "url": "http://store.mdcgate.com/market/app_detail?appID=22&platformID=7",
+              "tld": "com",
+              "prob": 1.0,
+              "IsHTTPS": 0,
+              "TotalRefs": 0.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "IsHTTPS",
+                  "value": 0.0,
+                  "logit": 2.882
+                },
+                {
+                  "feature": "TotalRefs",
+                  "value": 0.0,
+                  "logit": 2.491
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 0.0,
+                  "logit": 0.821
+                }
+              ]
+            },
+            {
+              "url": "http://support.dlink.com/emulators/dcw725/RgConnect.html",
+              "tld": "com",
+              "prob": 1.0,
+              "IsHTTPS": 0,
+              "TotalRefs": 0.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "IsHTTPS",
+                  "value": 0.0,
+                  "logit": 2.736
+                },
+                {
+                  "feature": "TotalRefs",
+                  "value": 0.0,
+                  "logit": 2.491
+                },
+                {
+                  "feature": "HasSensitiveWord",
+                  "value": 1.0,
+                  "logit": 1.131
+                }
+              ]
+            },
+            {
+              "url": "http://www.index-education.com/fr/",
+              "tld": "com",
+              "prob": 1.0,
+              "IsHTTPS": 0,
+              "TotalRefs": 0.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "IsHTTPS",
+                  "value": 0.0,
+                  "logit": 3.736
+                },
+                {
+                  "feature": "TotalRefs",
+                  "value": 0.0,
+                  "logit": 2.962
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 0.0,
+                  "logit": 0.988
+                }
+              ]
+            },
+            {
+              "url": "http://www.abuddhistlibrary.com/Buddhism/B%20-%20Theravada/Teachers/Ajaan%20Jagaro/The%20Noble%20Eight-Fold%20Path/The_N",
+              "tld": "com",
+              "prob": 1.0,
+              "IsHTTPS": 0,
+              "TotalRefs": 0.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "IsHTTPS",
+                  "value": 0.0,
+                  "logit": 3.03
+                },
+                {
+                  "feature": "TotalRefs",
+                  "value": 0.0,
+                  "logit": 2.444
+                },
+                {
+                  "feature": "NoOfDegitsInURL",
+                  "value": 12.0,
+                  "logit": 1.522
+                }
+              ]
+            },
+            {
+              "url": "http://guanajuatocapital.gob.mx",
+              "tld": "mx",
+              "prob": 1.0,
+              "IsHTTPS": 0,
+              "TotalRefs": 0.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "IsHTTPS",
+                  "value": 0.0,
+                  "logit": 3.77
+                },
+                {
+                  "feature": "TotalRefs",
+                  "value": 0.0,
+                  "logit": 3.01
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 0.0,
+                  "logit": 0.998
+                }
+              ]
+            }
+          ]
+        },
+        "false_negatives": {
+          "count": 155,
+          "top_tlds": {
+            "com": 68,
+            "net": 11,
+            "exposed": 6,
+            "uk": 6,
+            "es": 5
+          },
+          "median_TotalRefs": 56.0,
+          "pct_IsHTTPS": 1.0,
+          "pct_HasSocialNet": null,
+          "examples": [
+            {
+              "url": "https://couchpop.com/film/descendants/",
+              "tld": "com",
+              "prob": 0.004254,
+              "IsHTTPS": 1,
+              "TotalRefs": 412.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 412.0,
+                  "logit": -4.335
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 227.0,
+                  "logit": -1.606
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 100.0,
+                  "logit": -0.942
+                }
+              ]
+            },
+            {
+              "url": "https://mx-staging.bfni.ca/",
+              "tld": "ca",
+              "prob": 0.006875,
+              "IsHTTPS": 1,
+              "TotalRefs": 292.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 292.0,
+                  "logit": -3.968
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 208.0,
+                  "logit": -1.69
+                },
+                {
+                  "feature": "TLD",
+                  "value": "ca",
+                  "logit": -1.063
+                }
+              ]
+            },
+            {
+              "url": "https://fndtmc.com/",
+              "tld": "com",
+              "prob": 0.007863,
+              "IsHTTPS": 1,
+              "TotalRefs": 40.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 40.0,
+                  "logit": -3.29
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 28.0,
+                  "logit": -1.352
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 100.0,
+                  "logit": -1.228
+                }
+              ]
+            },
+            {
+              "url": "https://wudustore.com/web/chase/",
+              "tld": "com",
+              "prob": 0.008424,
+              "IsHTTPS": 1,
+              "TotalRefs": 84.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 84.0,
+                  "logit": -4.055
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 81.0,
+                  "logit": -1.915
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 100.0,
+                  "logit": -1.033
+                }
+              ]
+            },
+            {
+              "url": "https://contarv.creatorlink.net/",
+              "tld": "net",
+              "prob": 0.009165,
+              "IsHTTPS": 1,
+              "TotalRefs": 127.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 127.0,
+                  "logit": -3.956
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 120.0,
+                  "logit": -1.706
+                },
+                {
+                  "feature": "HasCopyrightInfo",
+                  "value": 1.0,
+                  "logit": -0.752
+                }
+              ]
+            },
+            {
+              "url": "https://www.asting.cz/index.php",
+              "tld": "cz",
+              "prob": 0.009369,
+              "IsHTTPS": 1,
+              "TotalRefs": 100.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 100.0,
+                  "logit": -3.79
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 76.0,
+                  "logit": -1.546
+                },
+                {
+                  "feature": "HasCopyrightInfo",
+                  "value": 1.0,
+                  "logit": -0.802
+                }
+              ]
+            },
+            {
+              "url": "https://www.agri85.fr/V3/admin/red.php",
+              "tld": "fr",
+              "prob": 0.013524,
+              "IsHTTPS": 1,
+              "TotalRefs": 265.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 265.0,
+                  "logit": -3.978
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 223.0,
+                  "logit": -1.466
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 100.0,
+                  "logit": -1.083
+                }
+              ]
+            },
+            {
+              "url": "https://vzrew.creatorlink.net/",
+              "tld": "net",
+              "prob": 0.013566,
+              "IsHTTPS": 1,
+              "TotalRefs": 127.0,
+              "ResourceCount": null,
+              "HasSocialNet": null,
+              "HasExternalFormSubmit": null,
+              "HasPasswordField": null,
+              "top_drivers": [
+                {
+                  "feature": "TotalRefs",
+                  "value": 127.0,
+                  "logit": -3.998
+                },
+                {
+                  "feature": "NoOfSelfRef",
+                  "value": 120.0,
+                  "logit": -1.699
+                },
+                {
+                  "feature": "DomainTitleMatchScore",
+                  "value": 100.0,
+                  "logit": -0.699
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "three_outcome_offline_evaluation": {
+    "phiusiil_assessed_legitimate": 26970,
+    "phiusiil_assessed_phishing": 19941,
+    "phiusiil_unable_to_assess": 0,
+    "hannousse_production_gate_unable_to_assess": 8281,
+    "hannousse_url_only_200_unable_to_assess": 200,
+    "offline_failure_modes_total": 9,
+    "offline_failure_modes_unable_to_assess": 9,
+    "phishing_fixtures_total": 12,
+    "phishing_fixtures_tp": 12,
+    "phishing_fixtures_details": [
+      {
+        "label": "ip_paypal_lure",
+        "url": "http://192.0.2.45/paypal/login?account=verify&id=91",
+        "verdict": "Phishing",
+        "prob": 1.0,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "cred_harvest_xyz",
+        "url": "http://secure-account-update-verify.xyz/auth/signin",
+        "verdict": "Phishing",
+        "prob": 0.999999,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "ms_spoof_top",
+        "url": "https://login-microsoft-secure.top/office365?user=test",
+        "verdict": "Phishing",
+        "prob": 1.0,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "crypto_airdrop_gq",
+        "url": "http://free-crypto-airdrop.gq/claim",
+        "verdict": "Phishing",
+        "prob": 1.0,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "rich_bank_clone",
+        "url": "https://www.chase-secure-verify.com/login",
+        "verdict": "Phishing",
+        "prob": 0.946838,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "rich_google_clone",
+        "url": "https://www.g00gle-signin.com",
+        "verdict": "Phishing",
+        "prob": 0.999954,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "obfuscated_url_lure",
+        "url": "http://bank-alert.info/login%20verify%2Fauth?session=99182&token=ab12",
+        "verdict": "Phishing",
+        "prob": 1.0,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "subdomain_spoof",
+        "url": "https://secure.apple.verify.account-update.net/signin",
+        "verdict": "Phishing",
+        "prob": 0.999998,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "minimal_dead_phish",
+        "url": "http://198.51.100.7/webscr",
+        "verdict": "Phishing",
+        "prob": 1.0,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "open_redirect_phish",
+        "url": "https://www.redirect-hub.com/url?q=https://steal-creds.xyz/login&sa=d",
+        "verdict": "Phishing",
+        "prob": 1.0,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "deep_path_bank_clone",
+        "url": "https://www.online-portal-auth.com/secure/v2/account/verify/step-1/login",
+        "verdict": "Phishing",
+        "prob": 0.999999,
+        "completeness_pct": 100.0
+      },
+      {
+        "label": "homograph_dash_lure",
+        "url": "https://account-billing-confirmation-secure.co/update-card",
+        "verdict": "Phishing",
+        "prob": 1.0,
+        "completeness_pct": 100.0
+      }
+    ]
+  },
+  "figures": [
+    "reports/figures/cm_phiusiil_test.png",
+    "reports/figures/cm_hannousse_partial.png",
+    "reports/figures/roc_curves_v2_1.png",
+    "reports/figures/pr_curves_v2_1.png"
+  ]
+}

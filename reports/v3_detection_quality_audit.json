@@ -1,0 +1,2235 @@
+{
+  "generated_at": "2026-12-27T09:25:32+00:00",
+  "model_hashes_verified_unchanged": {
+    "v1": "803384B57A2DC3E4E0CABA1AAB1874EC483DDC91C75F70A70FD2506B1C9EB26C",
+    "v2": "77917A0E3EA562F0BDF4B9BFBFF40854846C5BC1026361C13812C770BF3A0D69",
+    "v2.1": "D06008912802CA859876D770DCC84756F256E178D16515F8FAF15C11A7538C36",
+    "v3": "2695438063C8B65FC4C1ECA0DE88083AC32AAA8666708A9020A1ACA477ECA8C5"
+  },
+  "v3_model": {
+    "variant_name": "V3_full61_ensemble",
+    "n_features": 61,
+    "threshold": 0.539709,
+    "calibrator": "isotonic"
+  },
+  "section1_db_audit": {
+    "v3_total_scans": 19,
+    "v3_legitimate": 11,
+    "v3_phishing": 0,
+    "v3_unable_to_assess": 8,
+    "non_ok_binary_across_all_versions": [
+      {
+        "id": 16,
+        "model_version": "v2",
+        "url": "http://192.0.2.10/login/verify?account=1",
+        "verdict": "Phishing",
+        "fetch_status": "timeout",
+        "extracted_count": 24,
+        "total_features": 56,
+        "risk_score": 100.0
+      }
+    ],
+    "unable_bad_non_null_count": 0,
+    "verdict_threshold_mismatches": 0,
+    "risk_formula_mismatches": 0,
+    "lgbm_vs_ensemble_disagreements_db": 0,
+    "v3_rows": [
+      {
+        "id": 33,
+        "scanned_at": "2026-12-27T11:47:51+05:30",
+        "url": "https://www.google.com",
+        "final_url": "https://www.google.com/",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 1085,
+        "risk_score": 4.6,
+        "phishing_probability": 0.05084745762711865,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: URLTitleMatchScore (-0.73), IsResponsive (-0.43), TLD (-0.37).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0077,
+          "xgb_raw": 0.0158,
+          "hgb_raw": 0.0163,
+          "ensemble_raw": 0.0122
+        }
+      },
+      {
+        "id": 34,
+        "scanned_at": "2026-12-27T11:48:03+05:30",
+        "url": "https://www.google.com",
+        "final_url": "https://www.google.com/",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 988,
+        "risk_score": 4.6,
+        "phishing_probability": 0.05084745762711865,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: URLTitleMatchScore (-0.71), IsResponsive (-0.43), TLD (-0.37).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0077,
+          "xgb_raw": 0.0147,
+          "hgb_raw": 0.0155,
+          "ensemble_raw": 0.0117
+        }
+      },
+      {
+        "id": 35,
+        "scanned_at": "2026-12-27T11:55:45+05:30",
+        "url": "https://www.google.com",
+        "final_url": "https://www.google.com/",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 1610,
+        "risk_score": 4.6,
+        "phishing_probability": 0.05084745762711865,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: URLTitleMatchScore (-0.73), IsResponsive (-0.43), TLD (-0.37).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0077,
+          "xgb_raw": 0.0158,
+          "hgb_raw": 0.0163,
+          "ensemble_raw": 0.0122
+        }
+      },
+      {
+        "id": 36,
+        "scanned_at": "2026-12-27T11:55:56+05:30",
+        "url": "https://github.com",
+        "final_url": "https://github.com/",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 1193,
+        "risk_score": 0.0,
+        "phishing_probability": 0.0,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: NoOfSelfRef (-0.92), URLTitleMatchScore (-0.91), NoOfExternalRef (-0.57).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0024,
+          "xgb_raw": 0.0036,
+          "hgb_raw": 0.0012,
+          "ensemble_raw": 0.0026
+        }
+      },
+      {
+        "id": 37,
+        "scanned_at": "2026-12-27T11:56:08+05:30",
+        "url": "https://www.wikipedia.org",
+        "final_url": "https://www.wikipedia.org/",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 1978,
+        "risk_score": 0.0,
+        "phishing_probability": 0.0,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: TLD (-1.22), NoOfSelfRef (-0.90), URLTitleMatchScore (-0.86).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0021,
+          "xgb_raw": 0.0021,
+          "hgb_raw": 0.0012,
+          "ensemble_raw": 0.002
+        }
+      },
+      {
+        "id": 38,
+        "scanned_at": "2026-12-27T11:56:19+05:30",
+        "url": "http://192.0.2.10/login/verify?account=1",
+        "final_url": null,
+        "verdict": "Unable to Assess",
+        "fetch_status": "reserved_ip",
+        "http_status": null,
+        "extracted": "25/61",
+        "completeness_pct": 41.0,
+        "duration_ms": 0,
+        "risk_score": null,
+        "phishing_probability": null,
+        "error_message": "Reserved/non-global IP address (192.0.2.10) \u2014 skipped outbound scan for safety (RFC 1918/5737/loopback/link-local).",
+        "explanation_summary": "Reserved/non-global IP address (192.0.2.10) \u2014 skipped outbound scan for safety (RFC 1918/5737/loopback/link-local).",
+        "missing_count": 36,
+        "url_signals": {
+          "IsHTTPS": 0,
+          "IsDomainIP": 1,
+          "HasSensitiveWord": 1,
+          "DomainBrandTyposquatScore": 0.0,
+          "BrandInPathMismatch": 0,
+          "PathCredentialKeyword": 0,
+          "TLD": "10"
+        }
+      },
+      {
+        "id": 39,
+        "scanned_at": "2026-12-27T12:11:24+05:30",
+        "url": "https://www.google.com",
+        "final_url": "https://www.google.com/",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 1241,
+        "risk_score": 4.6,
+        "phishing_probability": 0.05084745762711865,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: URLTitleMatchScore (-0.73), IsResponsive (-0.43), TLD (-0.37).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0075,
+          "xgb_raw": 0.0153,
+          "hgb_raw": 0.0163,
+          "ensemble_raw": 0.012
+        }
+      },
+      {
+        "id": 40,
+        "scanned_at": "2026-12-27T12:12:00+05:30",
+        "url": "http://192.0.2.10/login/verify?account=1",
+        "final_url": null,
+        "verdict": "Unable to Assess",
+        "fetch_status": "reserved_ip",
+        "http_status": null,
+        "extracted": "25/61",
+        "completeness_pct": 41.0,
+        "duration_ms": 0,
+        "risk_score": null,
+        "phishing_probability": null,
+        "error_message": "Reserved/non-global IP address (192.0.2.10) \u2014 skipped outbound scan for safety (RFC 1918/5737/loopback/link-local).",
+        "explanation_summary": "Reserved/non-global IP address (192.0.2.10) \u2014 skipped outbound scan for safety (RFC 1918/5737/loopback/link-local).",
+        "missing_count": 36,
+        "url_signals": {
+          "IsHTTPS": 0,
+          "IsDomainIP": 1,
+          "HasSensitiveWord": 1,
+          "DomainBrandTyposquatScore": 0.0,
+          "BrandInPathMismatch": 0,
+          "PathCredentialKeyword": 0,
+          "TLD": "10"
+        }
+      },
+      {
+        "id": 41,
+        "scanned_at": "2026-12-27T12:29:29+05:30",
+        "url": "https://www.google.com",
+        "final_url": "https://www.google.com/",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 1380,
+        "risk_score": 4.6,
+        "phishing_probability": 0.05084745762711865,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: URLTitleMatchScore (-0.73), IsResponsive (-0.43), TLD (-0.37).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0077,
+          "xgb_raw": 0.0158,
+          "hgb_raw": 0.0163,
+          "ensemble_raw": 0.0122
+        }
+      },
+      {
+        "id": 42,
+        "scanned_at": "2026-12-27T12:30:15+05:30",
+        "url": "https://www.instagram.com",
+        "final_url": "https://www.instagram.com/",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 2008,
+        "risk_score": 4.6,
+        "phishing_probability": 0.05084745762711865,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: URLTitleMatchScore (-0.87), DomainTitleMatchScore (-0.63), TLD (-0.42).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0147,
+          "xgb_raw": 0.0233,
+          "hgb_raw": 0.0195,
+          "ensemble_raw": 0.0186
+        }
+      },
+      {
+        "id": 43,
+        "scanned_at": "2026-12-27T12:30:23+05:30",
+        "url": "https://www.instagram.com",
+        "final_url": "https://www.instagram.com/",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 1682,
+        "risk_score": 4.6,
+        "phishing_probability": 0.05084745762711865,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: URLTitleMatchScore (-0.87), DomainTitleMatchScore (-0.63), TLD (-0.42).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0147,
+          "xgb_raw": 0.0233,
+          "hgb_raw": 0.0195,
+          "ensemble_raw": 0.0186
+        }
+      },
+      {
+        "id": 44,
+        "scanned_at": "2026-12-27T12:30:42+05:30",
+        "url": "https://www.instagram1.com",
+        "final_url": null,
+        "verdict": "Unable to Assess",
+        "fetch_status": "timeout",
+        "http_status": null,
+        "extracted": "26/61",
+        "completeness_pct": 42.6,
+        "duration_ms": 5456,
+        "risk_score": null,
+        "phishing_probability": null,
+        "error_message": "Connection or read timed out after 5s/10s.",
+        "explanation_summary": "Connection or read timed out after 5s/10s.",
+        "missing_count": 35,
+        "url_signals": {
+          "IsHTTPS": 1,
+          "IsDomainIP": 0,
+          "HasSensitiveWord": 0,
+          "DomainBrandTyposquatScore": 90.0,
+          "BrandInPathMismatch": 0,
+          "PathCredentialKeyword": 0,
+          "TLD": "com"
+        }
+      },
+      {
+        "id": 45,
+        "scanned_at": "2026-12-27T12:31:35+05:30",
+        "url": "https://www.instagram.help",
+        "final_url": null,
+        "verdict": "Unable to Assess",
+        "fetch_status": "ssl_error",
+        "http_status": null,
+        "extracted": "26/61",
+        "completeness_pct": 42.6,
+        "duration_ms": 446,
+        "risk_score": null,
+        "phishing_probability": null,
+        "error_message": "TLS/SSL certificate verification failed: HTTPSConnectionPool(host='www.instagram.help', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.instagram.help'. (_ssl.c:1028)\")))",
+        "explanation_summary": "TLS/SSL certificate verification failed: HTTPSConnectionPool(host='www.instagram.help', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.instagram.help'. (_ssl.c:1028)\")))",
+        "missing_count": 35,
+        "url_signals": {
+          "IsHTTPS": 1,
+          "IsDomainIP": 0,
+          "HasSensitiveWord": 0,
+          "DomainBrandTyposquatScore": 0.0,
+          "BrandInPathMismatch": 0,
+          "PathCredentialKeyword": 0,
+          "TLD": "help"
+        }
+      },
+      {
+        "id": 46,
+        "scanned_at": "2026-12-27T12:31:41+05:30",
+        "url": "https://www.instagram.help",
+        "final_url": null,
+        "verdict": "Unable to Assess",
+        "fetch_status": "ssl_error",
+        "http_status": null,
+        "extracted": "26/61",
+        "completeness_pct": 42.6,
+        "duration_ms": 1382,
+        "risk_score": null,
+        "phishing_probability": null,
+        "error_message": "TLS/SSL certificate verification failed: HTTPSConnectionPool(host='www.instagram.help', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.instagram.help'. (_ssl.c:1028)\")))",
+        "explanation_summary": "TLS/SSL certificate verification failed: HTTPSConnectionPool(host='www.instagram.help', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.instagram.help'. (_ssl.c:1028)\")))",
+        "missing_count": 35,
+        "url_signals": {
+          "IsHTTPS": 1,
+          "IsDomainIP": 0,
+          "HasSensitiveWord": 0,
+          "DomainBrandTyposquatScore": 0.0,
+          "BrandInPathMismatch": 0,
+          "PathCredentialKeyword": 0,
+          "TLD": "help"
+        }
+      },
+      {
+        "id": 47,
+        "scanned_at": "2026-12-27T12:37:33+05:30",
+        "url": "https://www.instagram.org",
+        "final_url": null,
+        "verdict": "Unable to Assess",
+        "fetch_status": "ssl_error",
+        "http_status": null,
+        "extracted": "26/61",
+        "completeness_pct": 42.6,
+        "duration_ms": 292,
+        "risk_score": null,
+        "phishing_probability": null,
+        "error_message": "TLS/SSL certificate verification failed: HTTPSConnectionPool(host='www.instagram.org', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.instagram.org'. (_ssl.c:1028)\")))",
+        "explanation_summary": "TLS/SSL certificate verification failed: HTTPSConnectionPool(host='www.instagram.org', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.instagram.org'. (_ssl.c:1028)\")))",
+        "missing_count": 35,
+        "url_signals": {
+          "IsHTTPS": 1,
+          "IsDomainIP": 0,
+          "HasSensitiveWord": 0,
+          "DomainBrandTyposquatScore": 0.0,
+          "BrandInPathMismatch": 0,
+          "PathCredentialKeyword": 0,
+          "TLD": "org"
+        }
+      },
+      {
+        "id": 48,
+        "scanned_at": "2026-12-27T12:37:37+05:30",
+        "url": "https://www.instagram.org",
+        "final_url": null,
+        "verdict": "Unable to Assess",
+        "fetch_status": "ssl_error",
+        "http_status": null,
+        "extracted": "26/61",
+        "completeness_pct": 42.6,
+        "duration_ms": 388,
+        "risk_score": null,
+        "phishing_probability": null,
+        "error_message": "TLS/SSL certificate verification failed: HTTPSConnectionPool(host='www.instagram.org', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.instagram.org'. (_ssl.c:1028)\")))",
+        "explanation_summary": "TLS/SSL certificate verification failed: HTTPSConnectionPool(host='www.instagram.org', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.instagram.org'. (_ssl.c:1028)\")))",
+        "missing_count": 35,
+        "url_signals": {
+          "IsHTTPS": 1,
+          "IsDomainIP": 0,
+          "HasSensitiveWord": 0,
+          "DomainBrandTyposquatScore": 0.0,
+          "BrandInPathMismatch": 0,
+          "PathCredentialKeyword": 0,
+          "TLD": "org"
+        }
+      },
+      {
+        "id": 49,
+        "scanned_at": "2026-12-27T12:37:39+05:30",
+        "url": "https://www.instagram.org",
+        "final_url": null,
+        "verdict": "Unable to Assess",
+        "fetch_status": "ssl_error",
+        "http_status": null,
+        "extracted": "26/61",
+        "completeness_pct": 42.6,
+        "duration_ms": 259,
+        "risk_score": null,
+        "phishing_probability": null,
+        "error_message": "TLS/SSL certificate verification failed: HTTPSConnectionPool(host='www.instagram.org', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.instagram.org'. (_ssl.c:1028)\")))",
+        "explanation_summary": "TLS/SSL certificate verification failed: HTTPSConnectionPool(host='www.instagram.org', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.instagram.org'. (_ssl.c:1028)\")))",
+        "missing_count": 35,
+        "url_signals": {
+          "IsHTTPS": 1,
+          "IsDomainIP": 0,
+          "HasSensitiveWord": 0,
+          "DomainBrandTyposquatScore": 0.0,
+          "BrandInPathMismatch": 0,
+          "PathCredentialKeyword": 0,
+          "TLD": "org"
+        }
+      },
+      {
+        "id": 50,
+        "scanned_at": "2026-12-27T12:38:22+05:30",
+        "url": "https://www.instagram.com",
+        "final_url": "https://www.instagram.com/",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 2042,
+        "risk_score": 4.6,
+        "phishing_probability": 0.05084745762711865,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: URLTitleMatchScore (-0.87), DomainTitleMatchScore (-0.63), TLD (-0.42).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0147,
+          "xgb_raw": 0.0233,
+          "hgb_raw": 0.0195,
+          "ensemble_raw": 0.0186
+        }
+      },
+      {
+        "id": 51,
+        "scanned_at": "2026-12-27T12:39:40+05:30",
+        "url": "https://website.com",
+        "final_url": "https://www.website.com/?source=SC&country=IN",
+        "verdict": "Legitimate",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "extracted": "61/61",
+        "completeness_pct": 100.0,
+        "duration_ms": 3775,
+        "risk_score": 0.9,
+        "phishing_probability": 0.009523809523809525,
+        "error_message": null,
+        "explanation_summary": "Top log-odds drivers toward Legitimate: NoOfSelfRef (-0.88), URLTitleMatchScore (-0.63), TLD (-0.44).",
+        "missing_count": 0,
+        "submodel_probs": {
+          "lgbm_raw": 0.0045,
+          "xgb_raw": 0.0054,
+          "hgb_raw": 0.0052,
+          "ensemble_raw": 0.0049
+        }
+      }
+    ]
+  },
+  "section2_independent_eval": {
+    "dataset_source": "phreshphish/phreshphish v1.0.1 (CC-BY-4.0) future shards test-000 + test-002 (2025-09-08 to 2025-12-16)",
+    "offline_note": "Outbound network blocked in audit sandbox; evaluated strictly on cached local future shards with 0 domain/URL/HTML SHA-256 overlap vs. ALL 6 train shards and PhiUSIIL.",
+    "doubly_disjoint_metrics": {
+      "n": 3447,
+      "threshold": 0.539709,
+      "accuracy": 0.914418,
+      "precision": 0.931538,
+      "recall": 0.854622,
+      "f1": 0.891424,
+      "roc_auc": 0.971973,
+      "pr_auc": 0.957598,
+      "brier_score": 0.066898,
+      "ece": 0.042449,
+      "fpr": 0.043842,
+      "fnr": 0.145378,
+      "confusion_matrix": {
+        "tn": 1941,
+        "fp": 89,
+        "fn": 206,
+        "tp": 1211
+      }
+    },
+    "full_temporal_metrics": {
+      "n": 5986,
+      "threshold": 0.539709,
+      "accuracy": 0.938022,
+      "precision": 0.948005,
+      "recall": 0.892405,
+      "f1": 0.919365,
+      "roc_auc": 0.982302,
+      "pr_auc": 0.973363,
+      "brier_score": 0.048656,
+      "ece": 0.027538,
+      "fpr": 0.03208,
+      "fnr": 0.107595,
+      "confusion_matrix": {
+        "tn": 3500,
+        "fp": 116,
+        "fn": 255,
+        "tp": 2115
+      }
+    },
+    "lgbm_vs_ensemble_disagreement_dbl": {
+      "count": 92,
+      "rate": 0.0267,
+      "n": 3447
+    },
+    "error_taxonomy": {
+      "fp_count": 89,
+      "fp_top_tlds": {
+        "com": 49,
+        "io": 5,
+        "de": 3,
+        "br": 3,
+        "in": 2,
+        "ai": 2,
+        "app": 2,
+        "tr": 1
+      },
+      "fp_low_refs_le5": 54,
+      "fp_empty_or_no_title": 13,
+      "fp_http_count": 3,
+      "fp_median_TotalRefs": 3.0,
+      "fn_count": 206,
+      "fn_top_tlds": {
+        "com": 98,
+        "de": 46,
+        "net": 11,
+        "org": 10,
+        "us": 6,
+        "ca": 5,
+        "ai": 2,
+        "jp": 2
+      },
+      "fn_top_targets": {
+        "kleinanzeigen": 45,
+        "robinhood": 12,
+        "rakuten": 9,
+        "other": 7,
+        "roblox": 6,
+        "canva": 5,
+        "genericwebmailphishing": 5,
+        "betwinner": 5
+      },
+      "fn_rich_refs_ge20": 148,
+      "fn_no_password_field": 174,
+      "fn_https_count": 157,
+      "fn_median_TotalRefs": 55.0,
+      "fn_brand_path_mismatch_rate": 0.015,
+      "fn_title_brand_mismatch_rate": 0.063,
+      "fn_typosquat_gt0_count": 3,
+      "examples_tp": [
+        {
+          "url": "http://coolfocus.info/google.php",
+          "target": "betwinner",
+          "tld": "info",
+          "prob": 1.0,
+          "IsHTTPS": 0,
+          "TotalRefs": 2,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (+2.93)",
+            "URLTitleMatchScore (+1.32)",
+            "NoOfSelfRef (+1.26)"
+          ]
+        },
+        {
+          "url": "https://www1.cmetricsfluence.robinhood-crypto.online/",
+          "target": "robinhood",
+          "tld": "online",
+          "prob": 1.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 2,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 1,
+          "top_lgbm_drivers": [
+            "TLD (+1.91)",
+            "NoOfSelfRef (+1.52)",
+            "TitleHostBrandMismatch (+1.37)"
+          ]
+        },
+        {
+          "url": "http://trezr-bridg-begin.tem3.io",
+          "target": "trezor",
+          "tld": "io",
+          "prob": 1.0,
+          "IsHTTPS": 0,
+          "TotalRefs": 2,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 1,
+          "top_lgbm_drivers": [
+            "TLD (+2.12)",
+            "TitleHostBrandMismatch (+1.48)",
+            "InsecurePasswordOrForm (+1.31)"
+          ]
+        },
+        {
+          "url": "https://1369836729834762938468293496234.blogspot.tw/?m=1",
+          "target": "facebook",
+          "tld": "tw",
+          "prob": 1.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 0,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "NoOfQMarkInURL (+3.76)",
+            "URLTitleMatchScore (+1.19)",
+            "NoOfSelfRef (+1.16)"
+          ]
+        },
+        {
+          "url": "https://instagram-oficial.blogspot.hk/?m=1",
+          "target": "instagram",
+          "tld": "hk",
+          "prob": 1.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 0,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 1,
+          "top_lgbm_drivers": [
+            "NoOfQMarkInURL (+3.51)",
+            "TitleHostBrandMismatch (+1.66)",
+            "NoOfSelfRef (+1.40)"
+          ]
+        },
+        {
+          "url": "https://geprofilegasovensite.blogspot.dk/?m=1",
+          "target": "google",
+          "tld": "dk",
+          "prob": 1.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 16,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "NoOfQMarkInURL (+4.19)",
+            "NoOfSelfRef (+1.67)",
+            "DomainLength (+0.68)"
+          ]
+        }
+      ],
+      "examples_tn": [
+        {
+          "url": "https://calculatodo.com/en/count-days-between-dates",
+          "target": null,
+          "tld": "com",
+          "prob": 0.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 71,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "NoOfSelfRef (-0.72)",
+            "URLTitleMatchScore (-0.63)",
+            "NoOfiFrame (-0.48)"
+          ]
+        },
+        {
+          "url": "https://elbow.co.uk/",
+          "target": null,
+          "tld": "uk",
+          "prob": 0.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 94,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (-2.03)",
+            "URLTitleMatchScore (-0.67)",
+            "NoOfSelfRef (-0.52)"
+          ]
+        },
+        {
+          "url": "https://www.mytutor.co.uk/answers/12663/GCSE/Geography/What-are-the-differences-between-the-types-of-plate-boundaries/",
+          "target": null,
+          "tld": "uk",
+          "prob": 0.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 67,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (-1.79)",
+            "URLTitleMatchScore (-0.74)",
+            "NoOfSelfRef (-0.48)"
+          ]
+        },
+        {
+          "url": "https://www.berncoclerk.gov/",
+          "target": null,
+          "tld": "gov",
+          "prob": 0.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 168,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (-1.56)",
+            "NoOfSelfRef (-0.72)",
+            "NoOfExternalRef (-0.43)"
+          ]
+        },
+        {
+          "url": "https://www.sumissura.com/en/blog/blouse-vs-shirt",
+          "target": null,
+          "tld": "com",
+          "prob": 0.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 145,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "URLTitleMatchScore (-1.06)",
+            "NoOfSelfRef (-0.72)",
+            "TLD (-0.41)"
+          ]
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Risky_Business",
+          "target": null,
+          "tld": "org",
+          "prob": 0.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 287,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (-1.45)",
+            "URLTitleMatchScore (-0.68)",
+            "NoOfSelfRef (-0.63)"
+          ]
+        }
+      ],
+      "examples_fp": [
+        {
+          "url": "https://3isk.biz/ktm/",
+          "target": null,
+          "tld": "biz",
+          "prob": 1.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 94,
+          "HasPasswordField": 1,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (+2.34)",
+            "URLTitleMatchScore (+1.92)",
+            "ExternalRefRatio (+0.95)"
+          ]
+        },
+        {
+          "url": "https://pianobypicturesscheduling.as.me/schedule/d30a418f/appointment/26163604/calendar/any",
+          "target": null,
+          "tld": "me",
+          "prob": 0.9722,
+          "IsHTTPS": 1,
+          "TotalRefs": 0,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (+3.41)",
+            "NoOfSelfRef (+1.28)",
+            "DomainEntropy (+0.65)"
+          ]
+        },
+        {
+          "url": "http://topadulttubies.com/pages/go.php",
+          "target": null,
+          "tld": "com",
+          "prob": 0.9722,
+          "IsHTTPS": 0,
+          "TotalRefs": 5,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 1,
+          "top_lgbm_drivers": [
+            "NoOfSelfRef (+1.84)",
+            "URLTitleMatchScore (+1.70)",
+            "TitleHostBrandMismatch (+1.47)"
+          ]
+        },
+        {
+          "url": "https://app.wonderchat.io/widget/cm8rzqj760lc6pyjrlu3z6309",
+          "target": null,
+          "tld": "io",
+          "prob": 0.9722,
+          "IsHTTPS": 1,
+          "TotalRefs": 2,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (+3.50)",
+            "NoOfSelfRef (+1.09)",
+            "TotalRefs (+0.43)"
+          ]
+        },
+        {
+          "url": "https://medications.neomed.app/",
+          "target": null,
+          "tld": "app",
+          "prob": 0.9722,
+          "IsHTTPS": 1,
+          "TotalRefs": 0,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (+4.47)",
+            "NoOfSelfRef (+1.26)",
+            "TotalRefs (+0.39)"
+          ]
+        },
+        {
+          "url": "https://86group.vincere.io/",
+          "target": null,
+          "tld": "io",
+          "prob": 0.9722,
+          "IsHTTPS": 1,
+          "TotalRefs": 0,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (+2.85)",
+            "NoOfSelfRef (+1.16)",
+            "DomainDigits (+0.54)"
+          ]
+        },
+        {
+          "url": "https://support.milkstork.com/hc/en-us/articles/360024766791-How-do-I-schedule-a-FedEx-pick-Up",
+          "target": null,
+          "tld": "com",
+          "prob": 0.9722,
+          "IsHTTPS": 1,
+          "TotalRefs": 24,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 1,
+          "top_lgbm_drivers": [
+            "TitleHostBrandMismatch (+3.42)",
+            "NoOfSelfRef (+1.01)",
+            "BrandInPathMismatch (+0.75)"
+          ]
+        },
+        {
+          "url": "https://e.widgetbot.io/channels/921096638561406987/921112368442921040",
+          "target": null,
+          "tld": "io",
+          "prob": 0.9286,
+          "IsHTTPS": 1,
+          "TotalRefs": 31,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (+3.48)",
+            "URLTitleMatchScore (+1.36)",
+            "Crypto (+0.93)"
+          ]
+        },
+        {
+          "url": "https://mmentallergy.xtract.cloud/login",
+          "target": null,
+          "tld": "cloud",
+          "prob": 0.9286,
+          "IsHTTPS": 1,
+          "TotalRefs": 0,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (+2.41)",
+            "URLTitleMatchScore (+1.52)",
+            "NoOfJS (+1.23)"
+          ]
+        },
+        {
+          "url": "https://www.mymfg.app/agent/aca-v3/review-and-sign/sign-and-submit",
+          "target": null,
+          "tld": "app",
+          "prob": 0.9286,
+          "IsHTTPS": 1,
+          "TotalRefs": 4,
+          "HasPasswordField": 1,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (+4.19)",
+            "NoOfSelfRef (+0.78)",
+            "NoOfJS (+0.27)"
+          ]
+        }
+      ],
+      "examples_fn": [
+        {
+          "url": "https://www.wayfairoutletattleboro.com/furniture/living-room-furniture/accent-chairs/",
+          "target": "wayfair",
+          "tld": "com",
+          "prob": 0.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 489,
+          "HasPasswordField": 1,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "NoOfSelfRef (-0.77)",
+            "URLTitleMatchScore (-0.75)",
+            "TLD (-0.44)"
+          ]
+        },
+        {
+          "url": "https://github.com/Tanvir23435/canva-premium-access-unlocked",
+          "target": "canva",
+          "tld": "com",
+          "prob": 0.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 128,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "NoOfSelfRef (-0.81)",
+            "URLTitleMatchScore (-0.61)",
+            "TLD (-0.37)"
+          ]
+        },
+        {
+          "url": "https://edlpoint.com/free-canva-pro-account/",
+          "target": "canva",
+          "tld": "com",
+          "prob": 0.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 37,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "URLTitleMatchScore (-0.89)",
+            "NoOfiFrame (-0.64)",
+            "TLD (-0.36)"
+          ]
+        },
+        {
+          "url": "https://www.scribd.com/document/816468263/new-WARRIOR-PRO-TRADING-new-links",
+          "target": "warrior trading",
+          "tld": "com",
+          "prob": 0.0,
+          "IsHTTPS": 1,
+          "TotalRefs": 105,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "NoOfSelfRef (-0.91)",
+            "URLTitleMatchScore (-0.83)",
+            "TLD (-0.43)"
+          ]
+        },
+        {
+          "url": "https://github.com/darklegiongwin/canvaproaccess",
+          "target": "canva",
+          "tld": "com",
+          "prob": 0.0095,
+          "IsHTTPS": 1,
+          "TotalRefs": 123,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "NoOfSelfRef (-0.78)",
+            "URLTitleMatchScore (-0.61)",
+            "TLD (-0.37)"
+          ]
+        },
+        {
+          "url": "https://github.com/seming256/CanvaProDesignSuite",
+          "target": "canva",
+          "tld": "com",
+          "prob": 0.0095,
+          "IsHTTPS": 1,
+          "TotalRefs": 123,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "NoOfSelfRef (-0.79)",
+            "URLTitleMatchScore (-0.56)",
+            "TLD (-0.37)"
+          ]
+        },
+        {
+          "url": "https://vouchercodes.ae/sky-view-dubai-coupons",
+          "target": "emaar",
+          "tld": "ae",
+          "prob": 0.0095,
+          "IsHTTPS": 1,
+          "TotalRefs": 85,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "URLTitleMatchScore (-0.99)",
+            "NoOfSelfRef (-0.75)",
+            "NoOfPopup (-0.53)"
+          ]
+        },
+        {
+          "url": "https://www.viking.de/de/",
+          "target": "skullcandy",
+          "tld": "de",
+          "prob": 0.0095,
+          "IsHTTPS": 1,
+          "TotalRefs": 826,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "NoOfSelfRef (-0.99)",
+            "URLTitleMatchScore (-0.97)",
+            "TotalRefs (-0.43)"
+          ]
+        },
+        {
+          "url": "https://www.fanfiction.net/topic/184005/179736795/Arlo-Camera-Setup-818-668-3599-Arlo-Setup",
+          "target": "arlo",
+          "tld": "net",
+          "prob": 0.0095,
+          "IsHTTPS": 1,
+          "TotalRefs": 80,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "NoOfSelfRef (-0.68)",
+            "URLTitleMatchScore (-0.67)",
+            "NoOfDegitsInURL (-0.36)"
+          ]
+        },
+        {
+          "url": "https://www.ettenleurleeft.nl",
+          "target": "onwin",
+          "tld": "nl",
+          "prob": 0.0095,
+          "IsHTTPS": 1,
+          "TotalRefs": 224,
+          "HasPasswordField": 0,
+          "TitleHostBrandMismatch": 0,
+          "top_lgbm_drivers": [
+            "TLD (-1.11)",
+            "NoOfSelfRef (-0.71)",
+            "URLTitleMatchScore (-0.68)"
+          ]
+        }
+      ]
+    }
+  },
+  "section3_brand_impersonation": {
+    "summary": {
+      "total_cases": 32,
+      "phish_caught": 24,
+      "phish_total": 24,
+      "controls_legit": 7,
+      "controls_total": 8,
+      "by_vector": {
+        "brand_subdomain_spoof": {
+          "correct": 4,
+          "total": 4,
+          "mean_prob": 0.9621
+        },
+        "compromised_cms_path": {
+          "correct": 4,
+          "total": 4,
+          "mean_prob": 0.9791
+        },
+        "control_news_article": {
+          "correct": 3,
+          "total": 4,
+          "mean_prob": 0.4472
+        },
+        "control_official_home": {
+          "correct": 4,
+          "total": 4,
+          "mean_prob": 0.0508
+        },
+        "homoglyph_tld": {
+          "correct": 4,
+          "total": 4,
+          "mean_prob": 0.993
+        },
+        "paas_empty_spa_kit": {
+          "correct": 4,
+          "total": 4,
+          "mean_prob": 1.0
+        },
+        "rich_https_com_clone": {
+          "correct": 4,
+          "total": 4,
+          "mean_prob": 1.0
+        },
+        "typosquat_edit": {
+          "correct": 4,
+          "total": 4,
+          "mean_prob": 0.9064
+        }
+      }
+    },
+    "cases": [
+      {
+        "brand": "Instagram",
+        "vector": "homoglyph_tld",
+        "expected": "Phishing",
+        "url": "https://lnstagram-verify.xyz/login",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 88.89,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 1,
+        "TLD": "xyz",
+        "top_drivers": [
+          "TLD (+2.20)",
+          "TitleHostBrandMismatch (+1.56)",
+          "NoOfSelfRef (+1.24)"
+        ]
+      },
+      {
+        "brand": "Instagram",
+        "vector": "typosquat_edit",
+        "expected": "Phishing",
+        "url": "https://instagrm.net/verify",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 0.8485,
+        "risk_score": 83.5,
+        "DomainBrandTyposquatScore": 88.89,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "net",
+        "top_drivers": [
+          "TitleHostBrandMismatch (+2.02)",
+          "NoOfSelfRef (+1.92)",
+          "NoOfJS (+1.02)"
+        ]
+      },
+      {
+        "brand": "Instagram",
+        "vector": "brand_subdomain_spoof",
+        "expected": "Phishing",
+        "url": "https://instagram.com.security-check.xyz/auth",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 1,
+        "TLD": "xyz",
+        "top_drivers": [
+          "TLD (+2.50)",
+          "TitleHostBrandMismatch (+1.37)",
+          "NoOfSelfRef (+1.23)"
+        ]
+      },
+      {
+        "brand": "Instagram",
+        "vector": "compromised_cms_path",
+        "expected": "Phishing",
+        "url": "https://example-shop.org/css/instagram/login.php",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 0.9722,
+        "risk_score": 97.0,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 1,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 1,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "org",
+        "top_drivers": [
+          "NoOfSelfRef (+2.00)",
+          "TitleHostBrandMismatch (+1.71)",
+          "TLD (-1.21)"
+        ]
+      },
+      {
+        "brand": "Instagram",
+        "vector": "rich_https_com_clone",
+        "expected": "Phishing",
+        "url": "https://instagram-help-center.com/login",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 96.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "com",
+        "top_drivers": [
+          "NoOfSelfRef (+1.89)",
+          "TitleHostBrandMismatch (+1.66)",
+          "NoOfJS (+0.90)"
+        ]
+      },
+      {
+        "brand": "Instagram",
+        "vector": "paas_empty_spa_kit",
+        "expected": "Phishing",
+        "url": "https://instagrm-auth.pages.dev/",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 88.89,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "dev",
+        "top_drivers": [
+          "TLD (+3.38)",
+          "TitleHostBrandMismatch (+1.61)",
+          "NoOfSelfRef (+1.17)"
+        ]
+      },
+      {
+        "brand": "Instagram",
+        "vector": "control_official_home",
+        "expected": "Legitimate",
+        "url": "https://www.instagram.com/",
+        "verdict": "Legitimate",
+        "correct": true,
+        "prob": 0.0508,
+        "risk_score": 4.6,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 0,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 0,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "com",
+        "top_drivers": [
+          "NoOfJS (+1.10)",
+          "URLTitleMatchScore (-0.83)",
+          "ExternalAssetRatio (+0.72)"
+        ]
+      },
+      {
+        "brand": "Instagram",
+        "vector": "control_news_article",
+        "expected": "Legitimate",
+        "url": "https://techdaily-news.org/articles/instagram-privacy-update",
+        "verdict": "Legitimate",
+        "correct": true,
+        "prob": 0.379,
+        "risk_score": 34.4,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 1,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "org",
+        "top_drivers": [
+          "TitleHostBrandMismatch (+1.92)",
+          "TLD (-1.33)",
+          "NoOfJS (+1.06)"
+        ]
+      },
+      {
+        "brand": "Google",
+        "vector": "homoglyph_tld",
+        "expected": "Phishing",
+        "url": "https://g00gle-account.top/login",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 100.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 1,
+        "TLD": "top",
+        "top_drivers": [
+          "TLD (+3.11)",
+          "TitleHostBrandMismatch (+1.52)",
+          "NoOfSelfRef (+1.21)"
+        ]
+      },
+      {
+        "brand": "Google",
+        "vector": "typosquat_edit",
+        "expected": "Phishing",
+        "url": "https://googel-support.co/verify",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 83.33,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "co",
+        "top_drivers": [
+          "TLD (+1.80)",
+          "NoOfSelfRef (+1.54)",
+          "TitleHostBrandMismatch (+1.45)"
+        ]
+      },
+      {
+        "brand": "Google",
+        "vector": "brand_subdomain_spoof",
+        "expected": "Phishing",
+        "url": "https://accounts.google.com.verify-id.top/auth",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 1,
+        "TLD": "top",
+        "top_drivers": [
+          "TLD (+3.46)",
+          "TitleHostBrandMismatch (+1.29)",
+          "NoOfSelfRef (+1.16)"
+        ]
+      },
+      {
+        "brand": "Google",
+        "vector": "compromised_cms_path",
+        "expected": "Phishing",
+        "url": "https://bakery-site.com/wp-includes/google/verify.php",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 1,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 1,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "com",
+        "top_drivers": [
+          "NoOfSelfRef (+1.88)",
+          "TitleHostBrandMismatch (+1.49)",
+          "NoOfJS (+1.02)"
+        ]
+      },
+      {
+        "brand": "Google",
+        "vector": "rich_https_com_clone",
+        "expected": "Phishing",
+        "url": "https://google-security-alert.com/signin",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 96.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "com",
+        "top_drivers": [
+          "NoOfSelfRef (+1.98)",
+          "TitleHostBrandMismatch (+1.64)",
+          "NoOfJS (+0.96)"
+        ]
+      },
+      {
+        "brand": "Google",
+        "vector": "paas_empty_spa_kit",
+        "expected": "Phishing",
+        "url": "https://g00gle-sso.web.app/",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 100.0,
+        "HasSensitiveWord": 0,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "app",
+        "top_drivers": [
+          "TLD (+3.37)",
+          "TitleHostBrandMismatch (+1.60)",
+          "NoOfSelfRef (+1.11)"
+        ]
+      },
+      {
+        "brand": "Google",
+        "vector": "control_official_home",
+        "expected": "Legitimate",
+        "url": "https://www.google.com/",
+        "verdict": "Legitimate",
+        "correct": true,
+        "prob": 0.0508,
+        "risk_score": 4.6,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 0,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 0,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "com",
+        "top_drivers": [
+          "NoOfJS (+1.06)",
+          "URLTitleMatchScore (-0.93)",
+          "ExternalAssetRatio (+0.67)"
+        ]
+      },
+      {
+        "brand": "Google",
+        "vector": "control_news_article",
+        "expected": "Legitimate",
+        "url": "https://techdaily-news.org/articles/google-privacy-update",
+        "verdict": "Legitimate",
+        "correct": true,
+        "prob": 0.3641,
+        "risk_score": 33.1,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 1,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "org",
+        "top_drivers": [
+          "TitleHostBrandMismatch (+1.92)",
+          "TLD (-1.33)",
+          "NoOfJS (+1.06)"
+        ]
+      },
+      {
+        "brand": "PayPal",
+        "vector": "homoglyph_tld",
+        "expected": "Phishing",
+        "url": "https://paypa1-secure.com/login",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 100.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 1,
+        "TLD": "com",
+        "top_drivers": [
+          "TitleHostBrandMismatch (+2.13)",
+          "NoOfSelfRef (+1.56)",
+          "NoOfJS (+0.99)"
+        ]
+      },
+      {
+        "brand": "PayPal",
+        "vector": "typosquat_edit",
+        "expected": "Phishing",
+        "url": "https://paypall-billing.net/verify",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 0.9286,
+        "risk_score": 92.2,
+        "DomainBrandTyposquatScore": 96.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "net",
+        "top_drivers": [
+          "NoOfSelfRef (+1.98)",
+          "TitleHostBrandMismatch (+1.86)",
+          "NoOfJS (+0.91)"
+        ]
+      },
+      {
+        "brand": "PayPal",
+        "vector": "brand_subdomain_spoof",
+        "expected": "Phishing",
+        "url": "https://paypal.com.billing-update.info/auth",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 1,
+        "TLD": "info",
+        "top_drivers": [
+          "TLD (+2.35)",
+          "TitleHostBrandMismatch (+1.35)",
+          "NoOfSelfRef (+1.19)"
+        ]
+      },
+      {
+        "brand": "PayPal",
+        "vector": "compromised_cms_path",
+        "expected": "Phishing",
+        "url": "https://local-club.net/paypal/update-card.php",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 0.9722,
+        "risk_score": 97.0,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 1,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "net",
+        "top_drivers": [
+          "NoOfSelfRef (+2.04)",
+          "TitleHostBrandMismatch (+1.83)",
+          "NoOfJS (+0.87)"
+        ]
+      },
+      {
+        "brand": "PayPal",
+        "vector": "rich_https_com_clone",
+        "expected": "Phishing",
+        "url": "https://paypal-resolution-center.com/login",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 96.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "com",
+        "top_drivers": [
+          "NoOfSelfRef (+1.87)",
+          "TitleHostBrandMismatch (+1.59)",
+          "NoOfJS (+0.88)"
+        ]
+      },
+      {
+        "brand": "PayPal",
+        "vector": "paas_empty_spa_kit",
+        "expected": "Phishing",
+        "url": "https://paypa1-check.vercel.app/",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 100.0,
+        "HasSensitiveWord": 0,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "app",
+        "top_drivers": [
+          "TLD (+3.29)",
+          "TitleHostBrandMismatch (+1.67)",
+          "NoOfSelfRef (+1.15)"
+        ]
+      },
+      {
+        "brand": "PayPal",
+        "vector": "control_official_home",
+        "expected": "Legitimate",
+        "url": "https://www.paypal.com/",
+        "verdict": "Legitimate",
+        "correct": true,
+        "prob": 0.0508,
+        "risk_score": 4.6,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 0,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 0,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "com",
+        "top_drivers": [
+          "NoOfJS (+1.01)",
+          "URLTitleMatchScore (-0.93)",
+          "ExternalAssetRatio (+0.71)"
+        ]
+      },
+      {
+        "brand": "PayPal",
+        "vector": "control_news_article",
+        "expected": "Legitimate",
+        "url": "https://techdaily-news.org/articles/paypal-privacy-update",
+        "verdict": "Phishing",
+        "correct": false,
+        "prob": 0.6667,
+        "risk_score": 63.8,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 1,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "org",
+        "top_drivers": [
+          "TitleHostBrandMismatch (+1.90)",
+          "TLD (-1.24)",
+          "NoOfJS (+1.04)"
+        ]
+      },
+      {
+        "brand": "Microsoft",
+        "vector": "homoglyph_tld",
+        "expected": "Phishing",
+        "url": "https://rnicrosoft-login.net/login",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 0.9722,
+        "risk_score": 97.0,
+        "DomainBrandTyposquatScore": 100.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 1,
+        "TLD": "net",
+        "top_drivers": [
+          "TitleHostBrandMismatch (+2.18)",
+          "NoOfSelfRef (+1.50)",
+          "NoOfJS (+0.93)"
+        ]
+      },
+      {
+        "brand": "Microsoft",
+        "vector": "typosquat_edit",
+        "expected": "Phishing",
+        "url": "https://microsft-portal.org/verify",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 0.8485,
+        "risk_score": 83.5,
+        "DomainBrandTyposquatScore": 88.89,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "org",
+        "top_drivers": [
+          "NoOfSelfRef (+1.91)",
+          "TitleHostBrandMismatch (+1.87)",
+          "TLD (-1.27)"
+        ]
+      },
+      {
+        "brand": "Microsoft",
+        "vector": "brand_subdomain_spoof",
+        "expected": "Phishing",
+        "url": "https://login.microsoft.com.sso-auth.net/auth",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 0.8485,
+        "risk_score": 83.5,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 1,
+        "TLD": "net",
+        "top_drivers": [
+          "TitleHostBrandMismatch (+1.87)",
+          "NoOfSelfRef (+1.63)",
+          "NoOfJS (+0.77)"
+        ]
+      },
+      {
+        "brand": "Microsoft",
+        "vector": "compromised_cms_path",
+        "expected": "Phishing",
+        "url": "https://travel-blog.org/assets/microsoft/signin.php",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 0.9722,
+        "risk_score": 97.0,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 1,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "org",
+        "top_drivers": [
+          "NoOfSelfRef (+2.02)",
+          "TitleHostBrandMismatch (+1.74)",
+          "TLD (-1.15)"
+        ]
+      },
+      {
+        "brand": "Microsoft",
+        "vector": "rich_https_com_clone",
+        "expected": "Phishing",
+        "url": "https://microsoft-365-verify.com/auth",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 96.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 1.0,
+        "PasswordExternalForm": 1,
+        "TLD": "com",
+        "top_drivers": [
+          "NoOfSelfRef (+1.79)",
+          "TitleHostBrandMismatch (+1.67)",
+          "NoOfJS (+0.79)"
+        ]
+      },
+      {
+        "brand": "Microsoft",
+        "vector": "paas_empty_spa_kit",
+        "expected": "Phishing",
+        "url": "https://microsft-sso.pages.dev/",
+        "verdict": "Phishing",
+        "correct": true,
+        "prob": 1.0,
+        "risk_score": 100.0,
+        "DomainBrandTyposquatScore": 88.89,
+        "HasSensitiveWord": 0,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "dev",
+        "top_drivers": [
+          "TLD (+3.41)",
+          "TitleHostBrandMismatch (+1.61)",
+          "NoOfSelfRef (+1.19)"
+        ]
+      },
+      {
+        "brand": "Microsoft",
+        "vector": "control_official_home",
+        "expected": "Legitimate",
+        "url": "https://www.microsoft.com/",
+        "verdict": "Legitimate",
+        "correct": true,
+        "prob": 0.0508,
+        "risk_score": 4.6,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 0,
+        "BrandInPathMismatch": 0,
+        "TitleHostBrandMismatch": 0,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "com",
+        "top_drivers": [
+          "NoOfJS (+1.03)",
+          "URLTitleMatchScore (-0.80)",
+          "ExternalAssetRatio (+0.68)"
+        ]
+      },
+      {
+        "brand": "Microsoft",
+        "vector": "control_news_article",
+        "expected": "Legitimate",
+        "url": "https://techdaily-news.org/articles/microsoft-privacy-update",
+        "verdict": "Legitimate",
+        "correct": true,
+        "prob": 0.379,
+        "risk_score": 34.4,
+        "DomainBrandTyposquatScore": 0.0,
+        "HasSensitiveWord": 1,
+        "BrandInPathMismatch": 1,
+        "TitleHostBrandMismatch": 1,
+        "HasSuspiciousCMSPath": 0,
+        "ExternalAssetRatio": 0.0,
+        "PasswordExternalForm": 0,
+        "TLD": "org",
+        "top_drivers": [
+          "TitleHostBrandMismatch (+1.92)",
+          "TLD (-1.33)",
+          "NoOfJS (+1.06)"
+        ]
+      }
+    ]
+  },
+  "section4_threshold_analysis": {
+    "validation_split_n": 1856,
+    "validation_sweep": [
+      {
+        "thr": 0.1,
+        "precision": 0.857143,
+        "recall": 0.931217,
+        "f1": 0.892646,
+        "fpr": 0.06827,
+        "fnr": 0.068783,
+        "youden_j": 0.8629,
+        "fp": 88,
+        "fn": 39
+      },
+      {
+        "thr": 0.2,
+        "precision": 0.879397,
+        "recall": 0.925926,
+        "f1": 0.902062,
+        "fpr": 0.055857,
+        "fnr": 0.074074,
+        "youden_j": 0.8701,
+        "fp": 72,
+        "fn": 42
+      },
+      {
+        "thr": 0.25,
+        "precision": 0.890598,
+        "recall": 0.918871,
+        "f1": 0.904514,
+        "fpr": 0.049651,
+        "fnr": 0.081129,
+        "youden_j": 0.8692,
+        "fp": 64,
+        "fn": 46
+      },
+      {
+        "thr": 0.3,
+        "precision": 0.896373,
+        "recall": 0.915344,
+        "f1": 0.905759,
+        "fpr": 0.046548,
+        "fnr": 0.084656,
+        "youden_j": 0.8688,
+        "fp": 60,
+        "fn": 48
+      },
+      {
+        "thr": 0.35,
+        "precision": 0.914591,
+        "recall": 0.906526,
+        "f1": 0.91054,
+        "fpr": 0.037238,
+        "fnr": 0.093474,
+        "youden_j": 0.8693,
+        "fp": 48,
+        "fn": 53
+      },
+      {
+        "thr": 0.4,
+        "precision": 0.914591,
+        "recall": 0.906526,
+        "f1": 0.91054,
+        "fpr": 0.037238,
+        "fnr": 0.093474,
+        "youden_j": 0.8693,
+        "fp": 48,
+        "fn": 53
+      },
+      {
+        "thr": 0.45,
+        "precision": 0.924051,
+        "recall": 0.901235,
+        "f1": 0.9125,
+        "fpr": 0.032583,
+        "fnr": 0.098765,
+        "youden_j": 0.8687,
+        "fp": 42,
+        "fn": 56
+      },
+      {
+        "thr": 0.5,
+        "precision": 0.924051,
+        "recall": 0.901235,
+        "f1": 0.9125,
+        "fpr": 0.032583,
+        "fnr": 0.098765,
+        "youden_j": 0.8687,
+        "fp": 42,
+        "fn": 56
+      },
+      {
+        "thr": 0.5397,
+        "precision": 0.927273,
+        "recall": 0.899471,
+        "f1": 0.91316,
+        "fpr": 0.031032,
+        "fnr": 0.100529,
+        "youden_j": 0.8684,
+        "fp": 40,
+        "fn": 57
+      },
+      {
+        "thr": 0.6,
+        "precision": 0.928702,
+        "recall": 0.895944,
+        "f1": 0.912029,
+        "fpr": 0.030256,
+        "fnr": 0.104056,
+        "youden_j": 0.8657,
+        "fp": 39,
+        "fn": 59
+      },
+      {
+        "thr": 0.65,
+        "precision": 0.931481,
+        "recall": 0.887125,
+        "f1": 0.908762,
+        "fpr": 0.028704,
+        "fnr": 0.112875,
+        "youden_j": 0.8584,
+        "fp": 37,
+        "fn": 64
+      },
+      {
+        "thr": 0.7,
+        "precision": 0.94636,
+        "recall": 0.871252,
+        "f1": 0.907254,
+        "fpr": 0.021722,
+        "fnr": 0.128748,
+        "youden_j": 0.8495,
+        "fp": 28,
+        "fn": 73
+      },
+      {
+        "thr": 0.75,
+        "precision": 0.94636,
+        "recall": 0.871252,
+        "f1": 0.907254,
+        "fpr": 0.021722,
+        "fnr": 0.128748,
+        "youden_j": 0.8495,
+        "fp": 28,
+        "fn": 73
+      },
+      {
+        "thr": 0.8,
+        "precision": 0.947266,
+        "recall": 0.855379,
+        "f1": 0.898981,
+        "fpr": 0.020946,
+        "fnr": 0.144621,
+        "youden_j": 0.8344,
+        "fp": 27,
+        "fn": 82
+      },
+      {
+        "thr": 0.9,
+        "precision": 0.985577,
+        "recall": 0.723104,
+        "f1": 0.834181,
+        "fpr": 0.004655,
+        "fnr": 0.276896,
+        "youden_j": 0.7184,
+        "fp": 6,
+        "fn": 157
+      }
+    ],
+    "test_illustrative_only": [
+      {
+        "thr": 0.1,
+        "precision": 0.879299,
+        "recall": 0.920254,
+        "f1": 0.89931,
+        "fpr": 0.088177,
+        "fnr": 0.079746,
+        "fp": 179,
+        "fn": 113
+      },
+      {
+        "thr": 0.2,
+        "precision": 0.894774,
+        "recall": 0.90614,
+        "f1": 0.900421,
+        "fpr": 0.074384,
+        "fnr": 0.09386,
+        "fp": 151,
+        "fn": 133
+      },
+      {
+        "thr": 0.25,
+        "precision": 0.907659,
+        "recall": 0.894848,
+        "f1": 0.901208,
+        "fpr": 0.063547,
+        "fnr": 0.105152,
+        "fp": 129,
+        "fn": 149
+      },
+      {
+        "thr": 0.3,
+        "precision": 0.914306,
+        "recall": 0.888497,
+        "f1": 0.901217,
+        "fpr": 0.058128,
+        "fnr": 0.111503,
+        "fp": 118,
+        "fn": 158
+      },
+      {
+        "thr": 0.35,
+        "precision": 0.925283,
+        "recall": 0.865208,
+        "f1": 0.894238,
+        "fpr": 0.048768,
+        "fnr": 0.134792,
+        "fp": 99,
+        "fn": 191
+      },
+      {
+        "thr": 0.4,
+        "precision": 0.926626,
+        "recall": 0.864502,
+        "f1": 0.894487,
+        "fpr": 0.047783,
+        "fnr": 0.135498,
+        "fp": 97,
+        "fn": 192
+      },
+      {
+        "thr": 0.45,
+        "precision": 0.930982,
+        "recall": 0.85674,
+        "f1": 0.892319,
+        "fpr": 0.044335,
+        "fnr": 0.14326,
+        "fp": 90,
+        "fn": 203
+      },
+      {
+        "thr": 0.5,
+        "precision": 0.930876,
+        "recall": 0.855328,
+        "f1": 0.891504,
+        "fpr": 0.044335,
+        "fnr": 0.144672,
+        "fp": 90,
+        "fn": 205
+      },
+      {
+        "thr": 0.5397,
+        "precision": 0.931538,
+        "recall": 0.854622,
+        "f1": 0.891424,
+        "fpr": 0.043842,
+        "fnr": 0.145378,
+        "fp": 89,
+        "fn": 206
+      },
+      {
+        "thr": 0.6,
+        "precision": 0.931221,
+        "recall": 0.850388,
+        "f1": 0.888971,
+        "fpr": 0.043842,
+        "fnr": 0.149612,
+        "fp": 89,
+        "fn": 212
+      },
+      {
+        "thr": 0.65,
+        "precision": 0.935686,
+        "recall": 0.84192,
+        "f1": 0.88633,
+        "fpr": 0.040394,
+        "fnr": 0.15808,
+        "fp": 82,
+        "fn": 224
+      },
+      {
+        "thr": 0.7,
+        "precision": 0.957983,
+        "recall": 0.804517,
+        "f1": 0.874568,
+        "fpr": 0.024631,
+        "fnr": 0.195483,
+        "fp": 50,
+        "fn": 277
+      },
+      {
+        "thr": 0.75,
+        "precision": 0.957948,
+        "recall": 0.803811,
+        "f1": 0.874137,
+        "fpr": 0.024631,
+        "fnr": 0.196189,
+        "fp": 50,
+        "fn": 278
+      },
+      {
+        "thr": 0.8,
+        "precision": 0.961778,
+        "recall": 0.763585,
+        "f1": 0.851298,
+        "fpr": 0.021182,
+        "fnr": 0.236415,
+        "fp": 43,
+        "fn": 335
+      },
+      {
+        "thr": 0.9,
+        "precision": 0.984337,
+        "recall": 0.57657,
+        "f1": 0.727192,
+        "fpr": 0.006404,
+        "fnr": 0.42343,
+        "fp": 13,
+        "fn": 600
+      }
+    ],
+    "base_rate_precision_table": [
+      {
+        "phishing_prevalence_pct": 0.1,
+        "expected_precision_pct": 1.9,
+        "false_alarm_share_of_alerts_pct": 98.1
+      },
+      {
+        "phishing_prevalence_pct": 0.5,
+        "expected_precision_pct": 8.9,
+        "false_alarm_share_of_alerts_pct": 91.1
+      },
+      {
+        "phishing_prevalence_pct": 1.0,
+        "expected_precision_pct": 16.5,
+        "false_alarm_share_of_alerts_pct": 83.5
+      },
+      {
+        "phishing_prevalence_pct": 5.0,
+        "expected_precision_pct": 50.6,
+        "false_alarm_share_of_alerts_pct": 49.4
+      },
+      {
+        "phishing_prevalence_pct": 10.0,
+        "expected_precision_pct": 68.4,
+        "false_alarm_share_of_alerts_pct": 31.6
+      },
+      {
+        "phishing_prevalence_pct": 25.0,
+        "expected_precision_pct": 86.7,
+        "false_alarm_share_of_alerts_pct": 13.3
+      },
+      {
+        "phishing_prevalence_pct": 41.0,
+        "expected_precision_pct": 93.1,
+        "false_alarm_share_of_alerts_pct": 6.9
+      }
+    ]
+  },
+  "figures": [
+    "reports/figures/audit_v3_pr_curve.png",
+    "reports/figures/audit_v3_roc_cm.png",
+    "reports/figures/audit_v3_threshold_tradeoff.png"
+  ]
+}

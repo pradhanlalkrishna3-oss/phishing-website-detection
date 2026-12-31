@@ -1,0 +1,3570 @@
+{
+  "generated_at": "2026-12-27T05:19:36+00:00",
+  "winner": "V3-Exp1_base48_fusion",
+  "dataset_summary": {
+    "phiusiil_csv_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "phreshphish_train_parquet": "phreshphish_train_v3.parquet",
+    "phreshphish_test_parquet": "phreshphish_test_v3.parquet",
+    "data_mode": "fusion",
+    "http_aug_rows": 1805,
+    "pp_train_rows": 9430,
+    "pp_cal_rows": 1127,
+    "pp_val_thr_rows": 1230,
+    "pp_test_doubly_disjoint_rows": 3767,
+    "phiusiil_test_rows": 46911
+  },
+  "v2_1_baseline": {
+    "threshold": 0.9,
+    "phiusiil_test": {
+      "n": 46911,
+      "threshold": 0.9,
+      "accuracy": 0.998593,
+      "precision": 0.998496,
+      "recall": 0.998195,
+      "f1": 0.998345,
+      "roc_auc": 0.999975,
+      "pr_auc": 0.99997,
+      "brier_score": 0.001444,
+      "ece": 0.001685,
+      "fpr": 0.001113,
+      "fnr": 0.001805,
+      "confusion_matrix": {
+        "tn": 26934,
+        "fp": 30,
+        "fn": 36,
+        "tp": 19911
+      }
+    },
+    "v21_fn_total": 36,
+    "pp_doubly_disjoint_test": {
+      "n": 3767,
+      "threshold": 0.9,
+      "accuracy": 0.796655,
+      "precision": 0.754278,
+      "recall": 0.730285,
+      "f1": 0.742088,
+      "roc_auc": 0.857883,
+      "pr_auc": 0.800599,
+      "brier_score": 0.202313,
+      "ece": 0.196375,
+      "fpr": 0.15899,
+      "fnr": 0.269715,
+      "confusion_matrix": {
+        "tn": 1899,
+        "fp": 359,
+        "fn": 407,
+        "tp": 1102
+      }
+    },
+    "hannousse_partial": {
+      "n": 8281,
+      "threshold": 0.9,
+      "accuracy": 0.655718,
+      "precision": 0.586186,
+      "recall": 0.960996,
+      "f1": 0.728191,
+      "roc_auc": 0.845583,
+      "pr_auc": 0.82802,
+      "brier_score": 0.344395,
+      "ece": 0.34047,
+      "fpr": 0.625958,
+      "fnr": 0.039004,
+      "confusion_matrix": {
+        "tn": 1611,
+        "fp": 2696,
+        "fn": 155,
+        "tp": 3819
+      }
+    },
+    "hannousse_http_legit_fp": 2305,
+    "hannousse_http_legit_total": 2308,
+    "http_flip_test": {
+      "n_benign_info": 200,
+      "benign_fpr_https": 0.165,
+      "benign_fpr_http_flipped": 0.99,
+      "benign_mean_prob_delta": 0.7614,
+      "n_phish_cred_pay": 200,
+      "phish_recall_https": 0.485,
+      "phish_recall_http_flipped": 0.995,
+      "phish_mean_prob_delta": 0.4598
+    }
+  },
+  "experiments": {
+    "V3-Exp1_base48_fusion": {
+      "name": "V3-Exp1_base48_fusion",
+      "data_mode": "fusion",
+      "family": "lgbm",
+      "use_monotone": false,
+      "n_features": 48,
+      "features": [
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "IsResponsive",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "PageTrustSignals",
+        "PasswordNoCopyright",
+        "TLD"
+      ],
+      "http_aug_rows": 1805,
+      "calibrator_type": "temperature",
+      "calibrator_scores": {
+        "raw": {
+          "val_brier": 0.002486,
+          "val_ece": 0.005679
+        },
+        "temperature": {
+          "val_brier": 0.002435,
+          "val_ece": 0.003782
+        },
+        "platt": {
+          "val_brier": 0.003218,
+          "val_ece": 0.004631
+        },
+        "isotonic": {
+          "val_brier": 0.00319,
+          "val_ece": 0.004388
+        }
+      },
+      "threshold": 0.740785,
+      "pp_doubly_disjoint_test": {
+        "n": 3767,
+        "threshold": 0.740785,
+        "accuracy": 0.847093,
+        "precision": 0.956012,
+        "recall": 0.648111,
+        "f1": 0.772512,
+        "roc_auc": 0.9478,
+        "pr_auc": 0.931994,
+        "brier_score": 0.103266,
+        "ece": 0.087768,
+        "fpr": 0.019929,
+        "fnr": 0.351889,
+        "confusion_matrix": {
+          "tn": 2213,
+          "fp": 45,
+          "fn": 531,
+          "tp": 978
+        }
+      },
+      "pp_full_temporal_test": {
+        "n": 5987,
+        "threshold": 0.740785,
+        "accuracy": 0.883748,
+        "precision": 0.966036,
+        "recall": 0.732068,
+        "f1": 0.832933,
+        "roc_auc": 0.966073,
+        "pr_auc": 0.956724,
+        "brier_score": 0.077614,
+        "ece": 0.060754,
+        "fpr": 0.016865,
+        "fnr": 0.267932,
+        "confusion_matrix": {
+          "tn": 3556,
+          "fp": 61,
+          "fn": 635,
+          "tp": 1735
+        }
+      },
+      "phiusiil_test": {
+        "n": 46911,
+        "threshold": 0.740785,
+        "accuracy": 0.996035,
+        "precision": 0.999091,
+        "recall": 0.991578,
+        "f1": 0.99532,
+        "roc_auc": 0.999923,
+        "pr_auc": 0.999906,
+        "brier_score": 0.002323,
+        "ece": 0.001935,
+        "fpr": 0.000668,
+        "fnr": 0.008422,
+        "confusion_matrix": {
+          "tn": 26946,
+          "fp": 18,
+          "fn": 168,
+          "tp": 19779
+        }
+      },
+      "v21_missed_fn_caught": 6,
+      "v21_missed_fn_total": 36,
+      "hannousse_partial": {
+        "n": 8281,
+        "threshold": 0.740785,
+        "accuracy": 0.731313,
+        "precision": 0.654971,
+        "recall": 0.930045,
+        "f1": 0.768639,
+        "roc_auc": 0.873835,
+        "pr_auc": 0.85107,
+        "brier_score": 0.258856,
+        "ece": 0.28062,
+        "fpr": 0.452055,
+        "fnr": 0.069955,
+        "confusion_matrix": {
+          "tn": 2360,
+          "fp": 1947,
+          "fn": 278,
+          "tp": 3696
+        }
+      },
+      "hannousse_http_legit_fp": 1586,
+      "hannousse_http_legit_total": 2308,
+      "http_flip_test": {
+        "n_benign_info": 200,
+        "benign_fpr_https": 0.025,
+        "benign_fpr_http_flipped": 0.125,
+        "benign_mean_prob_delta": 0.1431,
+        "n_phish_cred_pay": 200,
+        "phish_recall_https": 0.53,
+        "phish_recall_http_flipped": 0.875,
+        "phish_mean_prob_delta": 0.2535
+      },
+      "live_legit_fp": 0,
+      "live_legit_total": 24,
+      "live_legit_max_prob": 0.034879,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.034879
+        },
+        {
+          "url": "https://www.google.com/about/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000363
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000205
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002071
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002071
+        },
+        {
+          "url": "https://github.com/python/cpython",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002068
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000663
+        },
+        {
+          "url": "https://www.bbc.com/news",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000389
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000221
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000268
+        },
+        {
+          "url": "https://docs.python.org/3/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00556
+        },
+        {
+          "url": "https://docs.python.org/3/library/urllib.parse.html",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001628
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000228
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001785
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00112
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000654
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 9.2e-05
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.0001
+        },
+        {
+          "url": "https://www.iana.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.011385
+        },
+        {
+          "url": "https://www.gnu.org",
+          "status": "timeout",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000686
+        },
+        {
+          "url": "https://pypi.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000517
+        },
+        {
+          "url": "https://fastapi.tiangolo.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.025302
+        },
+        {
+          "url": "https://streamlit.io",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001437
+        },
+        {
+          "url": "https://react.dev",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.013752
+        }
+      ],
+      "phish_fixtures_tp": 10,
+      "phish_fixtures_total": 12,
+      "phish_fixtures_min_prob": 0.076876,
+      "threshold_selection": {
+        "chosen_threshold": 0.740785,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.997302,
+        "val_fpr_at_chosen": 0.001309,
+        "val_tpr_at_chosen": 0.996367,
+        "global_f1_max_threshold": 0.740785,
+        "global_f1_max": 0.997302,
+        "youden_j_threshold": 0.740785,
+        "youden_j": 0.995059
+      }
+    },
+    "V3-Exp2_full61_pp_only": {
+      "name": "V3-Exp2_full61_pp_only",
+      "data_mode": "pp_only",
+      "family": "lgbm",
+      "use_monotone": false,
+      "n_features": 61,
+      "features": [
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "IsResponsive",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "PageTrustSignals",
+        "PasswordNoCopyright",
+        "TLD",
+        "InsecurePasswordOrForm",
+        "HasSuspiciousCMSPath",
+        "HasDynamicScriptInAssetDir",
+        "BrandInPathMismatch",
+        "PathCredentialKeyword",
+        "HasOpenRedirectParam",
+        "DomainBrandTyposquatScore",
+        "TitleHostBrandMismatch",
+        "HasMetaRefreshExternal",
+        "HasObfuscatedJS",
+        "PasswordExternalForm",
+        "ExternalAssetRatio",
+        "CrossDomainLinkSkew"
+      ],
+      "http_aug_rows": 707,
+      "calibrator_type": "raw",
+      "calibrator_scores": {
+        "raw": {
+          "val_brier": 0.010585,
+          "val_ece": 0.028599
+        },
+        "temperature": {
+          "val_brier": 0.010675,
+          "val_ece": 0.029611
+        },
+        "platt": {
+          "val_brier": 0.016191,
+          "val_ece": 0.033102
+        },
+        "isotonic": {
+          "val_brier": 0.019115,
+          "val_ece": 0.029033
+        }
+      },
+      "threshold": 0.9,
+      "pp_doubly_disjoint_test": {
+        "n": 3767,
+        "threshold": 0.9,
+        "accuracy": 0.795859,
+        "precision": 0.979275,
+        "recall": 0.500994,
+        "f1": 0.662867,
+        "roc_auc": 0.968559,
+        "pr_auc": 0.955209,
+        "brier_score": 0.075082,
+        "ece": 0.061716,
+        "fpr": 0.007086,
+        "fnr": 0.499006,
+        "confusion_matrix": {
+          "tn": 2242,
+          "fp": 16,
+          "fn": 753,
+          "tp": 756
+        }
+      },
+      "pp_full_temporal_test": {
+        "n": 5987,
+        "threshold": 0.9,
+        "accuracy": 0.848505,
+        "precision": 0.986693,
+        "recall": 0.625738,
+        "f1": 0.765815,
+        "roc_auc": 0.980911,
+        "pr_auc": 0.974008,
+        "brier_score": 0.054206,
+        "ece": 0.041033,
+        "fpr": 0.005529,
+        "fnr": 0.374262,
+        "confusion_matrix": {
+          "tn": 3597,
+          "fp": 20,
+          "fn": 887,
+          "tp": 1483
+        }
+      },
+      "phiusiil_test": {
+        "n": 46911,
+        "threshold": 0.9,
+        "accuracy": 0.831937,
+        "precision": 0.957036,
+        "recall": 0.633178,
+        "f1": 0.762129,
+        "roc_auc": 0.968102,
+        "pr_auc": 0.953073,
+        "brier_score": 0.070716,
+        "ece": 0.035647,
+        "fpr": 0.021028,
+        "fnr": 0.366822,
+        "confusion_matrix": {
+          "tn": 26397,
+          "fp": 567,
+          "fn": 7317,
+          "tp": 12630
+        }
+      },
+      "v21_missed_fn_caught": 6,
+      "v21_missed_fn_total": 36,
+      "hannousse_partial": {
+        "n": 8281,
+        "threshold": 0.9,
+        "accuracy": 0.680836,
+        "precision": 0.798297,
+        "recall": 0.448163,
+        "f1": 0.574053,
+        "roc_auc": 0.749565,
+        "pr_auc": 0.751377,
+        "brier_score": 0.255499,
+        "ece": 0.205733,
+        "fpr": 0.104481,
+        "fnr": 0.551837,
+        "confusion_matrix": {
+          "tn": 3857,
+          "fp": 450,
+          "fn": 2193,
+          "tp": 1781
+        }
+      },
+      "hannousse_http_legit_fp": 285,
+      "hannousse_http_legit_total": 2308,
+      "http_flip_test": {
+        "n_benign_info": 200,
+        "benign_fpr_https": 0.015,
+        "benign_fpr_http_flipped": 0.015,
+        "benign_mean_prob_delta": 0.0215,
+        "n_phish_cred_pay": 200,
+        "phish_recall_https": 0.415,
+        "phish_recall_http_flipped": 0.735,
+        "phish_mean_prob_delta": 0.1673
+      },
+      "live_legit_fp": 0,
+      "live_legit_total": 24,
+      "live_legit_max_prob": 0.142262,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.02328
+        },
+        {
+          "url": "https://www.google.com/about/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.023591
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001012
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.005152
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.005152
+        },
+        {
+          "url": "https://github.com/python/cpython",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002968
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001604
+        },
+        {
+          "url": "https://www.bbc.com/news",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001351
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.004491
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00259
+        },
+        {
+          "url": "https://docs.python.org/3/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.025761
+        },
+        {
+          "url": "https://docs.python.org/3/library/urllib.parse.html",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.009563
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.02321
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.085459
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.027287
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.025913
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.005155
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.005189
+        },
+        {
+          "url": "https://www.iana.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.09782
+        },
+        {
+          "url": "https://www.gnu.org",
+          "status": "timeout",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.006873
+        },
+        {
+          "url": "https://pypi.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00903
+        },
+        {
+          "url": "https://fastapi.tiangolo.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.015701
+        },
+        {
+          "url": "https://streamlit.io",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.03778
+        },
+        {
+          "url": "https://react.dev",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.142262
+        }
+      ],
+      "phish_fixtures_tp": 8,
+      "phish_fixtures_total": 12,
+      "phish_fixtures_min_prob": 0.598511,
+      "threshold_selection": {
+        "chosen_threshold": 0.9,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.963788,
+        "val_fpr_at_chosen": 0.004444,
+        "val_tpr_at_chosen": 0.935135,
+        "global_f1_max_threshold": 0.759259,
+        "global_f1_max": 0.995508,
+        "youden_j_threshold": 0.759259,
+        "youden_j": 0.992272
+      }
+    },
+    "V3-Exp3_full61_pp_mono": {
+      "name": "V3-Exp3_full61_pp_mono",
+      "data_mode": "pp_only",
+      "family": "lgbm",
+      "use_monotone": true,
+      "n_features": 61,
+      "features": [
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "IsResponsive",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "PageTrustSignals",
+        "PasswordNoCopyright",
+        "TLD",
+        "InsecurePasswordOrForm",
+        "HasSuspiciousCMSPath",
+        "HasDynamicScriptInAssetDir",
+        "BrandInPathMismatch",
+        "PathCredentialKeyword",
+        "HasOpenRedirectParam",
+        "DomainBrandTyposquatScore",
+        "TitleHostBrandMismatch",
+        "HasMetaRefreshExternal",
+        "HasObfuscatedJS",
+        "PasswordExternalForm",
+        "ExternalAssetRatio",
+        "CrossDomainLinkSkew"
+      ],
+      "http_aug_rows": 707,
+      "calibrator_type": "raw",
+      "calibrator_scores": {
+        "raw": {
+          "val_brier": 0.01055,
+          "val_ece": 0.029535
+        },
+        "temperature": {
+          "val_brier": 0.010565,
+          "val_ece": 0.029709
+        },
+        "platt": {
+          "val_brier": 0.015949,
+          "val_ece": 0.032832
+        },
+        "isotonic": {
+          "val_brier": 0.018076,
+          "val_ece": 0.027895
+        }
+      },
+      "threshold": 0.888623,
+      "pp_doubly_disjoint_test": {
+        "n": 3767,
+        "threshold": 0.888623,
+        "accuracy": 0.79931,
+        "precision": 0.97598,
+        "recall": 0.511597,
+        "f1": 0.671304,
+        "roc_auc": 0.968488,
+        "pr_auc": 0.954966,
+        "brier_score": 0.075809,
+        "ece": 0.062616,
+        "fpr": 0.008415,
+        "fnr": 0.488403,
+        "confusion_matrix": {
+          "tn": 2239,
+          "fp": 19,
+          "fn": 737,
+          "tp": 772
+        }
+      },
+      "pp_full_temporal_test": {
+        "n": 5987,
+        "threshold": 0.888623,
+        "accuracy": 0.852514,
+        "precision": 0.984997,
+        "recall": 0.637131,
+        "f1": 0.773764,
+        "roc_auc": 0.980895,
+        "pr_auc": 0.973847,
+        "brier_score": 0.054707,
+        "ece": 0.041705,
+        "fpr": 0.006359,
+        "fnr": 0.362869,
+        "confusion_matrix": {
+          "tn": 3594,
+          "fp": 23,
+          "fn": 860,
+          "tp": 1510
+        }
+      },
+      "phiusiil_test": {
+        "n": 46911,
+        "threshold": 0.888623,
+        "accuracy": 0.840336,
+        "precision": 0.9552,
+        "recall": 0.655236,
+        "f1": 0.777282,
+        "roc_auc": 0.968933,
+        "pr_auc": 0.954318,
+        "brier_score": 0.069641,
+        "ece": 0.036109,
+        "fpr": 0.022734,
+        "fnr": 0.344764,
+        "confusion_matrix": {
+          "tn": 26351,
+          "fp": 613,
+          "fn": 6877,
+          "tp": 13070
+        }
+      },
+      "v21_missed_fn_caught": 8,
+      "v21_missed_fn_total": 36,
+      "hannousse_partial": {
+        "n": 8281,
+        "threshold": 0.888623,
+        "accuracy": 0.683251,
+        "precision": 0.782282,
+        "recall": 0.471062,
+        "f1": 0.588032,
+        "roc_auc": 0.749024,
+        "pr_auc": 0.747845,
+        "brier_score": 0.253782,
+        "ece": 0.204556,
+        "fpr": 0.120966,
+        "fnr": 0.528938,
+        "confusion_matrix": {
+          "tn": 3786,
+          "fp": 521,
+          "fn": 2102,
+          "tp": 1872
+        }
+      },
+      "hannousse_http_legit_fp": 329,
+      "hannousse_http_legit_total": 2308,
+      "http_flip_test": {
+        "n_benign_info": 200,
+        "benign_fpr_https": 0.015,
+        "benign_fpr_http_flipped": 0.015,
+        "benign_mean_prob_delta": 0.0218,
+        "n_phish_cred_pay": 200,
+        "phish_recall_https": 0.415,
+        "phish_recall_http_flipped": 0.775,
+        "phish_mean_prob_delta": 0.1747
+      },
+      "live_legit_fp": 0,
+      "live_legit_total": 24,
+      "live_legit_max_prob": 0.146754,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.02424
+        },
+        {
+          "url": "https://www.google.com/about/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.025576
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001301
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.005611
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.005611
+        },
+        {
+          "url": "https://github.com/python/cpython",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.003047
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001653
+        },
+        {
+          "url": "https://www.bbc.com/news",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001376
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.005504
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.003023
+        },
+        {
+          "url": "https://docs.python.org/3/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.022149
+        },
+        {
+          "url": "https://docs.python.org/3/library/urllib.parse.html",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.009309
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.018707
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.102226
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.025475
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.023128
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.004156
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.004587
+        },
+        {
+          "url": "https://www.iana.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.121321
+        },
+        {
+          "url": "https://www.gnu.org",
+          "status": "timeout",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.006082
+        },
+        {
+          "url": "https://pypi.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.006794
+        },
+        {
+          "url": "https://fastapi.tiangolo.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.019222
+        },
+        {
+          "url": "https://streamlit.io",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.033129
+        },
+        {
+          "url": "https://react.dev",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.146754
+        }
+      ],
+      "phish_fixtures_tp": 8,
+      "phish_fixtures_total": 12,
+      "phish_fixtures_min_prob": 0.576939,
+      "threshold_selection": {
+        "chosen_threshold": 0.888623,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.965709,
+        "val_fpr_at_chosen": 0.004444,
+        "val_tpr_at_chosen": 0.938739,
+        "global_f1_max_threshold": 0.78896,
+        "global_f1_max": 0.995508,
+        "youden_j_threshold": 0.78896,
+        "youden_j": 0.992272
+      }
+    },
+    "V3-Exp4_full60_pp_no_ishttps": {
+      "name": "V3-Exp4_full60_pp_no_ishttps",
+      "data_mode": "pp_only",
+      "family": "lgbm",
+      "use_monotone": true,
+      "n_features": 60,
+      "features": [
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "IsResponsive",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "PageTrustSignals",
+        "PasswordNoCopyright",
+        "TLD",
+        "InsecurePasswordOrForm",
+        "HasSuspiciousCMSPath",
+        "HasDynamicScriptInAssetDir",
+        "BrandInPathMismatch",
+        "PathCredentialKeyword",
+        "HasOpenRedirectParam",
+        "DomainBrandTyposquatScore",
+        "TitleHostBrandMismatch",
+        "HasMetaRefreshExternal",
+        "HasObfuscatedJS",
+        "PasswordExternalForm",
+        "ExternalAssetRatio",
+        "CrossDomainLinkSkew"
+      ],
+      "http_aug_rows": 0,
+      "calibrator_type": "temperature",
+      "calibrator_scores": {
+        "raw": {
+          "val_brier": 0.012169,
+          "val_ece": 0.030886
+        },
+        "temperature": {
+          "val_brier": 0.011993,
+          "val_ece": 0.028396
+        },
+        "platt": {
+          "val_brier": 0.016763,
+          "val_ece": 0.031594
+        },
+        "isotonic": {
+          "val_brier": 0.019046,
+          "val_ece": 0.027217
+        }
+      },
+      "threshold": 0.856183,
+      "pp_doubly_disjoint_test": {
+        "n": 3767,
+        "threshold": 0.856183,
+        "accuracy": 0.81975,
+        "precision": 0.96317,
+        "recall": 0.571902,
+        "f1": 0.717672,
+        "roc_auc": 0.967497,
+        "pr_auc": 0.954059,
+        "brier_score": 0.073409,
+        "ece": 0.054884,
+        "fpr": 0.014615,
+        "fnr": 0.428098,
+        "confusion_matrix": {
+          "tn": 2225,
+          "fp": 33,
+          "fn": 646,
+          "tp": 863
+        }
+      },
+      "pp_full_temporal_test": {
+        "n": 5987,
+        "threshold": 0.856183,
+        "accuracy": 0.870386,
+        "precision": 0.976675,
+        "recall": 0.68903,
+        "f1": 0.808016,
+        "roc_auc": 0.980348,
+        "pr_auc": 0.973351,
+        "brier_score": 0.053071,
+        "ece": 0.035594,
+        "fpr": 0.010782,
+        "fnr": 0.31097,
+        "confusion_matrix": {
+          "tn": 3578,
+          "fp": 39,
+          "fn": 737,
+          "tp": 1633
+        }
+      },
+      "phiusiil_test": {
+        "n": 46911,
+        "threshold": 0.856183,
+        "accuracy": 0.847392,
+        "precision": 0.927921,
+        "recall": 0.695092,
+        "f1": 0.794806,
+        "roc_auc": 0.956792,
+        "pr_auc": 0.939433,
+        "brier_score": 0.085422,
+        "ece": 0.048736,
+        "fpr": 0.039942,
+        "fnr": 0.304908,
+        "confusion_matrix": {
+          "tn": 25887,
+          "fp": 1077,
+          "fn": 6082,
+          "tp": 13865
+        }
+      },
+      "v21_missed_fn_caught": 10,
+      "v21_missed_fn_total": 36,
+      "hannousse_partial": {
+        "n": 8281,
+        "threshold": 0.856183,
+        "accuracy": 0.682647,
+        "precision": 0.725084,
+        "recall": 0.545546,
+        "f1": 0.622631,
+        "roc_auc": 0.736807,
+        "pr_auc": 0.736913,
+        "brier_score": 0.269568,
+        "ece": 0.235429,
+        "fpr": 0.190852,
+        "fnr": 0.454454,
+        "confusion_matrix": {
+          "tn": 3485,
+          "fp": 822,
+          "fn": 1806,
+          "tp": 2168
+        }
+      },
+      "hannousse_http_legit_fp": 469,
+      "hannousse_http_legit_total": 2308,
+      "http_flip_test": {
+        "n_benign_info": 200,
+        "benign_fpr_https": 0.02,
+        "benign_fpr_http_flipped": 0.02,
+        "benign_mean_prob_delta": 0.0107,
+        "n_phish_cred_pay": 200,
+        "phish_recall_https": 0.48,
+        "phish_recall_http_flipped": 0.815,
+        "phish_mean_prob_delta": 0.1793
+      },
+      "live_legit_fp": 0,
+      "live_legit_total": 24,
+      "live_legit_max_prob": 0.257502,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.033235
+        },
+        {
+          "url": "https://www.google.com/about/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.054298
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001116
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.004065
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.004065
+        },
+        {
+          "url": "https://github.com/python/cpython",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002153
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001275
+        },
+        {
+          "url": "https://www.bbc.com/news",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00071
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.006397
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00206
+        },
+        {
+          "url": "https://docs.python.org/3/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.032065
+        },
+        {
+          "url": "https://docs.python.org/3/library/urllib.parse.html",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00691
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.023735
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.125643
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.020136
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.021381
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.004596
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.004495
+        },
+        {
+          "url": "https://www.iana.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.257502
+        },
+        {
+          "url": "https://www.gnu.org",
+          "status": "timeout",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.006833
+        },
+        {
+          "url": "https://pypi.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.007034
+        },
+        {
+          "url": "https://fastapi.tiangolo.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.011176
+        },
+        {
+          "url": "https://streamlit.io",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.03129
+        },
+        {
+          "url": "https://react.dev",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.179514
+        }
+      ],
+      "phish_fixtures_tp": 11,
+      "phish_fixtures_total": 12,
+      "phish_fixtures_min_prob": 0.757681,
+      "threshold_selection": {
+        "chosen_threshold": 0.856183,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.98913,
+        "val_fpr_at_chosen": 0.004444,
+        "val_tpr_at_chosen": 0.983784,
+        "global_f1_max_threshold": 0.8,
+        "global_f1_max": 0.994614,
+        "youden_j_threshold": 0.8,
+        "youden_j": 0.990791
+      }
+    },
+    "V3-Exp4b_shared56_fusion_mono": {
+      "name": "V3-Exp4b_shared56_fusion_mono",
+      "data_mode": "fusion",
+      "family": "lgbm",
+      "use_monotone": true,
+      "n_features": 56,
+      "features": [
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "IsResponsive",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "PageTrustSignals",
+        "PasswordNoCopyright",
+        "TLD",
+        "InsecurePasswordOrForm",
+        "HasSuspiciousCMSPath",
+        "HasDynamicScriptInAssetDir",
+        "BrandInPathMismatch",
+        "PathCredentialKeyword",
+        "HasOpenRedirectParam",
+        "DomainBrandTyposquatScore",
+        "PasswordExternalForm"
+      ],
+      "http_aug_rows": 1805,
+      "calibrator_type": "temperature",
+      "calibrator_scores": {
+        "raw": {
+          "val_brier": 0.002422,
+          "val_ece": 0.00547
+        },
+        "temperature": {
+          "val_brier": 0.002361,
+          "val_ece": 0.003307
+        },
+        "platt": {
+          "val_brier": 0.003088,
+          "val_ece": 0.004425
+        },
+        "isotonic": {
+          "val_brier": 0.003223,
+          "val_ece": 0.004209
+        }
+      },
+      "threshold": 0.7,
+      "pp_doubly_disjoint_test": {
+        "n": 3767,
+        "threshold": 0.7,
+        "accuracy": 0.845766,
+        "precision": 0.949612,
+        "recall": 0.649437,
+        "f1": 0.77135,
+        "roc_auc": 0.947572,
+        "pr_auc": 0.930891,
+        "brier_score": 0.105267,
+        "ece": 0.093525,
+        "fpr": 0.023029,
+        "fnr": 0.350563,
+        "confusion_matrix": {
+          "tn": 2206,
+          "fp": 52,
+          "fn": 529,
+          "tp": 980
+        }
+      },
+      "pp_full_temporal_test": {
+        "n": 5987,
+        "threshold": 0.7,
+        "accuracy": 0.884082,
+        "precision": 0.960946,
+        "recall": 0.737131,
+        "f1": 0.834288,
+        "roc_auc": 0.965678,
+        "pr_auc": 0.955808,
+        "brier_score": 0.079127,
+        "ece": 0.064757,
+        "fpr": 0.01963,
+        "fnr": 0.262869,
+        "confusion_matrix": {
+          "tn": 3546,
+          "fp": 71,
+          "fn": 623,
+          "tp": 1747
+        }
+      },
+      "phiusiil_test": {
+        "n": 46911,
+        "threshold": 0.7,
+        "accuracy": 0.996291,
+        "precision": 0.99894,
+        "recall": 0.99233,
+        "f1": 0.995624,
+        "roc_auc": 0.999935,
+        "pr_auc": 0.999918,
+        "brier_score": 0.002317,
+        "ece": 0.001781,
+        "fpr": 0.000779,
+        "fnr": 0.00767,
+        "confusion_matrix": {
+          "tn": 26943,
+          "fp": 21,
+          "fn": 153,
+          "tp": 19794
+        }
+      },
+      "v21_missed_fn_caught": 6,
+      "v21_missed_fn_total": 36,
+      "hannousse_partial": {
+        "n": 8281,
+        "threshold": 0.7,
+        "accuracy": 0.729984,
+        "precision": 0.650086,
+        "recall": 0.947157,
+        "f1": 0.770995,
+        "roc_auc": 0.881532,
+        "pr_auc": 0.862684,
+        "brier_score": 0.257333,
+        "ece": 0.291429,
+        "fpr": 0.470397,
+        "fnr": 0.052843,
+        "confusion_matrix": {
+          "tn": 2281,
+          "fp": 2026,
+          "fn": 210,
+          "tp": 3764
+        }
+      },
+      "hannousse_http_legit_fp": 1569,
+      "hannousse_http_legit_total": 2308,
+      "http_flip_test": {
+        "n_benign_info": 200,
+        "benign_fpr_https": 0.025,
+        "benign_fpr_http_flipped": 0.135,
+        "benign_mean_prob_delta": 0.1248,
+        "n_phish_cred_pay": 200,
+        "phish_recall_https": 0.535,
+        "phish_recall_http_flipped": 0.97,
+        "phish_mean_prob_delta": 0.3059
+      },
+      "live_legit_fp": 0,
+      "live_legit_total": 24,
+      "live_legit_max_prob": 0.033937,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.019213
+        },
+        {
+          "url": "https://www.google.com/about/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000479
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000222
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00104
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00104
+        },
+        {
+          "url": "https://github.com/python/cpython",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000779
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000639
+        },
+        {
+          "url": "https://www.bbc.com/news",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000431
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000183
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000221
+        },
+        {
+          "url": "https://docs.python.org/3/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.005299
+        },
+        {
+          "url": "https://docs.python.org/3/library/urllib.parse.html",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001768
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000235
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001534
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001505
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000324
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 9.9e-05
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000118
+        },
+        {
+          "url": "https://www.iana.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.014382
+        },
+        {
+          "url": "https://www.gnu.org",
+          "status": "timeout",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000583
+        },
+        {
+          "url": "https://pypi.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000444
+        },
+        {
+          "url": "https://fastapi.tiangolo.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.033937
+        },
+        {
+          "url": "https://streamlit.io",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001239
+        },
+        {
+          "url": "https://react.dev",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.018586
+        }
+      ],
+      "phish_fixtures_tp": 10,
+      "phish_fixtures_total": 12,
+      "phish_fixtures_min_prob": 0.01988,
+      "threshold_selection": {
+        "chosen_threshold": 0.7,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.99707,
+        "val_fpr_at_chosen": 0.00192,
+        "val_tpr_at_chosen": 0.996719,
+        "global_f1_max_threshold": 0.7,
+        "global_f1_max": 0.99707,
+        "youden_j_threshold": 0.7,
+        "youden_j": 0.994799
+      }
+    },
+    "V3-Exp4c_shared55_fusion_no_https": {
+      "name": "V3-Exp4c_shared55_fusion_no_https",
+      "data_mode": "fusion",
+      "family": "lgbm",
+      "use_monotone": true,
+      "n_features": 55,
+      "features": [
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "IsResponsive",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "PageTrustSignals",
+        "PasswordNoCopyright",
+        "TLD",
+        "InsecurePasswordOrForm",
+        "HasSuspiciousCMSPath",
+        "HasDynamicScriptInAssetDir",
+        "BrandInPathMismatch",
+        "PathCredentialKeyword",
+        "HasOpenRedirectParam",
+        "DomainBrandTyposquatScore",
+        "PasswordExternalForm"
+      ],
+      "http_aug_rows": 0,
+      "calibrator_type": "temperature",
+      "calibrator_scores": {
+        "raw": {
+          "val_brier": 0.002989,
+          "val_ece": 0.006625
+        },
+        "temperature": {
+          "val_brier": 0.002927,
+          "val_ece": 0.003934
+        },
+        "platt": {
+          "val_brier": 0.003623,
+          "val_ece": 0.004802
+        },
+        "isotonic": {
+          "val_brier": 0.00366,
+          "val_ece": 0.004743
+        }
+      },
+      "threshold": 0.9,
+      "pp_doubly_disjoint_test": {
+        "n": 3767,
+        "threshold": 0.9,
+        "accuracy": 0.807539,
+        "precision": 0.964455,
+        "recall": 0.53943,
+        "f1": 0.691883,
+        "roc_auc": 0.941815,
+        "pr_auc": 0.924718,
+        "brier_score": 0.10592,
+        "ece": 0.088166,
+        "fpr": 0.013286,
+        "fnr": 0.46057,
+        "confusion_matrix": {
+          "tn": 2228,
+          "fp": 30,
+          "fn": 695,
+          "tp": 814
+        }
+      },
+      "pp_full_temporal_test": {
+        "n": 5987,
+        "threshold": 0.9,
+        "accuracy": 0.854518,
+        "precision": 0.975873,
+        "recall": 0.648523,
+        "f1": 0.779214,
+        "roc_auc": 0.962628,
+        "pr_auc": 0.95279,
+        "brier_score": 0.078866,
+        "ece": 0.060844,
+        "fpr": 0.010506,
+        "fnr": 0.351477,
+        "confusion_matrix": {
+          "tn": 3579,
+          "fp": 38,
+          "fn": 833,
+          "tp": 1537
+        }
+      },
+      "phiusiil_test": {
+        "n": 46911,
+        "threshold": 0.9,
+        "accuracy": 0.992987,
+        "precision": 0.999593,
+        "recall": 0.983907,
+        "f1": 0.991688,
+        "roc_auc": 0.999895,
+        "pr_auc": 0.999873,
+        "brier_score": 0.002674,
+        "ece": 0.001617,
+        "fpr": 0.000297,
+        "fnr": 0.016093,
+        "confusion_matrix": {
+          "tn": 26956,
+          "fp": 8,
+          "fn": 321,
+          "tp": 19626
+        }
+      },
+      "v21_missed_fn_caught": 2,
+      "v21_missed_fn_total": 36,
+      "hannousse_partial": {
+        "n": 8281,
+        "threshold": 0.9,
+        "accuracy": 0.763193,
+        "precision": 0.690013,
+        "recall": 0.919728,
+        "f1": 0.78848,
+        "roc_auc": 0.872753,
+        "pr_auc": 0.851371,
+        "brier_score": 0.321545,
+        "ece": 0.367789,
+        "fpr": 0.38124,
+        "fnr": 0.080272,
+        "confusion_matrix": {
+          "tn": 2665,
+          "fp": 1642,
+          "fn": 319,
+          "tp": 3655
+        }
+      },
+      "hannousse_http_legit_fp": 1048,
+      "hannousse_http_legit_total": 2308,
+      "http_flip_test": {
+        "n_benign_info": 200,
+        "benign_fpr_https": 0.025,
+        "benign_fpr_http_flipped": 0.03,
+        "benign_mean_prob_delta": 0.0217,
+        "n_phish_cred_pay": 200,
+        "phish_recall_https": 0.37,
+        "phish_recall_http_flipped": 0.805,
+        "phish_mean_prob_delta": 0.2917
+      },
+      "live_legit_fp": 0,
+      "live_legit_total": 24,
+      "live_legit_max_prob": 0.041095,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.03812
+        },
+        {
+          "url": "https://www.google.com/about/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000486
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00014
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001154
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001154
+        },
+        {
+          "url": "https://github.com/python/cpython",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000691
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000871
+        },
+        {
+          "url": "https://www.bbc.com/news",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000425
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000133
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00017
+        },
+        {
+          "url": "https://docs.python.org/3/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00251
+        },
+        {
+          "url": "https://docs.python.org/3/library/urllib.parse.html",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001338
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000166
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001356
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001016
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000395
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 7.7e-05
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 7.3e-05
+        },
+        {
+          "url": "https://www.iana.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.009839
+        },
+        {
+          "url": "https://www.gnu.org",
+          "status": "timeout",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000657
+        },
+        {
+          "url": "https://pypi.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000687
+        },
+        {
+          "url": "https://fastapi.tiangolo.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.041095
+        },
+        {
+          "url": "https://streamlit.io",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000965
+        },
+        {
+          "url": "https://react.dev",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.007384
+        }
+      ],
+      "phish_fixtures_tp": 10,
+      "phish_fixtures_total": 12,
+      "phish_fixtures_min_prob": 0.026188,
+      "threshold_selection": {
+        "chosen_threshold": 0.9,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.99671,
+        "val_fpr_at_chosen": 0.000436,
+        "val_tpr_at_chosen": 0.994024,
+        "global_f1_max_threshold": 0.9,
+        "global_f1_max": 0.99671,
+        "youden_j_threshold": 0.8,
+        "youden_j": 0.993889
+      }
+    },
+    "V3-Exp5_xgb": {
+      "name": "V3-Exp5_xgb",
+      "data_mode": "fusion",
+      "family": "xgb",
+      "use_monotone": false,
+      "n_features": 48,
+      "features": [
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "IsResponsive",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "PageTrustSignals",
+        "PasswordNoCopyright",
+        "TLD"
+      ],
+      "http_aug_rows": 1805,
+      "calibrator_type": "temperature",
+      "calibrator_scores": {
+        "raw": {
+          "val_brier": 0.002533,
+          "val_ece": 0.005441
+        },
+        "temperature": {
+          "val_brier": 0.002468,
+          "val_ece": 0.003499
+        },
+        "platt": {
+          "val_brier": 0.003126,
+          "val_ece": 0.004222
+        },
+        "isotonic": {
+          "val_brier": 0.003203,
+          "val_ece": 0.004344
+        }
+      },
+      "threshold": 0.8,
+      "pp_doubly_disjoint_test": {
+        "n": 3767,
+        "threshold": 0.8,
+        "accuracy": 0.832227,
+        "precision": 0.961094,
+        "recall": 0.605699,
+        "f1": 0.743089,
+        "roc_auc": 0.947265,
+        "pr_auc": 0.931681,
+        "brier_score": 0.102981,
+        "ece": 0.090156,
+        "fpr": 0.016386,
+        "fnr": 0.394301,
+        "confusion_matrix": {
+          "tn": 2221,
+          "fp": 37,
+          "fn": 595,
+          "tp": 914
+        }
+      },
+      "pp_full_temporal_test": {
+        "n": 5987,
+        "threshold": 0.8,
+        "accuracy": 0.873225,
+        "precision": 0.970777,
+        "recall": 0.700844,
+        "f1": 0.814016,
+        "roc_auc": 0.965321,
+        "pr_auc": 0.955852,
+        "brier_score": 0.077969,
+        "ece": 0.061555,
+        "fpr": 0.013824,
+        "fnr": 0.299156,
+        "confusion_matrix": {
+          "tn": 3567,
+          "fp": 50,
+          "fn": 709,
+          "tp": 1661
+        }
+      },
+      "phiusiil_test": {
+        "n": 46911,
+        "threshold": 0.8,
+        "accuracy": 0.995246,
+        "precision": 0.999443,
+        "recall": 0.989372,
+        "f1": 0.994382,
+        "roc_auc": 0.999927,
+        "pr_auc": 0.999912,
+        "brier_score": 0.002326,
+        "ece": 0.001933,
+        "fpr": 0.000408,
+        "fnr": 0.010628,
+        "confusion_matrix": {
+          "tn": 26953,
+          "fp": 11,
+          "fn": 212,
+          "tp": 19735
+        }
+      },
+      "v21_missed_fn_caught": 5,
+      "v21_missed_fn_total": 36,
+      "hannousse_partial": {
+        "n": 8281,
+        "threshold": 0.8,
+        "accuracy": 0.815723,
+        "precision": 0.819749,
+        "recall": 0.789633,
+        "f1": 0.804409,
+        "roc_auc": 0.885981,
+        "pr_auc": 0.870078,
+        "brier_score": 0.153517,
+        "ece": 0.113358,
+        "fpr": 0.160204,
+        "fnr": 0.210367,
+        "confusion_matrix": {
+          "tn": 3617,
+          "fp": 690,
+          "fn": 836,
+          "tp": 3138
+        }
+      },
+      "hannousse_http_legit_fp": 596,
+      "hannousse_http_legit_total": 2308,
+      "http_flip_test": {
+        "n_benign_info": 200,
+        "benign_fpr_https": 0.025,
+        "benign_fpr_http_flipped": 0.11,
+        "benign_mean_prob_delta": 0.1463,
+        "n_phish_cred_pay": 200,
+        "phish_recall_https": 0.43,
+        "phish_recall_http_flipped": 0.825,
+        "phish_mean_prob_delta": 0.2575
+      },
+      "live_legit_fp": 0,
+      "live_legit_total": 24,
+      "live_legit_max_prob": 0.034736,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.034736
+        },
+        {
+          "url": "https://www.google.com/about/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000346
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 9e-05
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001724
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001724
+        },
+        {
+          "url": "https://github.com/python/cpython",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001676
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001034
+        },
+        {
+          "url": "https://www.bbc.com/news",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000516
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000195
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000162
+        },
+        {
+          "url": "https://docs.python.org/3/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002701
+        },
+        {
+          "url": "https://docs.python.org/3/library/urllib.parse.html",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001041
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000156
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001285
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001411
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000507
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000116
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 9.7e-05
+        },
+        {
+          "url": "https://www.iana.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.008587
+        },
+        {
+          "url": "https://www.gnu.org",
+          "status": "timeout",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001024
+        },
+        {
+          "url": "https://pypi.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000463
+        },
+        {
+          "url": "https://fastapi.tiangolo.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.024422
+        },
+        {
+          "url": "https://streamlit.io",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001604
+        },
+        {
+          "url": "https://react.dev",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.02631
+        }
+      ],
+      "phish_fixtures_tp": 10,
+      "phish_fixtures_total": 12,
+      "phish_fixtures_min_prob": 0.056094,
+      "threshold_selection": {
+        "chosen_threshold": 0.8,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.997125,
+        "val_fpr_at_chosen": 0.00096,
+        "val_tpr_at_chosen": 0.995547,
+        "global_f1_max_threshold": 0.8,
+        "global_f1_max": 0.997125,
+        "youden_j_threshold": 0.736539,
+        "youden_j": 0.99465
+      }
+    },
+    "V3-Exp5_hgb": {
+      "name": "V3-Exp5_hgb",
+      "data_mode": "fusion",
+      "family": "hgb",
+      "use_monotone": false,
+      "n_features": 48,
+      "features": [
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "IsResponsive",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "PageTrustSignals",
+        "PasswordNoCopyright",
+        "TLD"
+      ],
+      "http_aug_rows": 1805,
+      "calibrator_type": "temperature",
+      "calibrator_scores": {
+        "raw": {
+          "val_brier": 0.00262,
+          "val_ece": 0.004806
+        },
+        "temperature": {
+          "val_brier": 0.002567,
+          "val_ece": 0.003241
+        },
+        "platt": {
+          "val_brier": 0.003289,
+          "val_ece": 0.004735
+        },
+        "isotonic": {
+          "val_brier": 0.003348,
+          "val_ece": 0.004579
+        }
+      },
+      "threshold": 0.7,
+      "pp_doubly_disjoint_test": {
+        "n": 3767,
+        "threshold": 0.7,
+        "accuracy": 0.841518,
+        "precision": 0.946184,
+        "recall": 0.640822,
+        "f1": 0.764125,
+        "roc_auc": 0.942828,
+        "pr_auc": 0.926658,
+        "brier_score": 0.10881,
+        "ece": 0.093072,
+        "fpr": 0.024358,
+        "fnr": 0.359178,
+        "confusion_matrix": {
+          "tn": 2203,
+          "fp": 55,
+          "fn": 542,
+          "tp": 967
+        }
+      },
+      "pp_full_temporal_test": {
+        "n": 5987,
+        "threshold": 0.7,
+        "accuracy": 0.880073,
+        "precision": 0.95838,
+        "recall": 0.728692,
+        "f1": 0.8279,
+        "roc_auc": 0.962526,
+        "pr_auc": 0.952935,
+        "brier_score": 0.082126,
+        "ece": 0.065719,
+        "fpr": 0.020735,
+        "fnr": 0.271308,
+        "confusion_matrix": {
+          "tn": 3542,
+          "fp": 75,
+          "fn": 643,
+          "tp": 1727
+        }
+      },
+      "phiusiil_test": {
+        "n": 46911,
+        "threshold": 0.7,
+        "accuracy": 0.995545,
+        "precision": 0.998837,
+        "recall": 0.990675,
+        "f1": 0.99474,
+        "roc_auc": 0.999921,
+        "pr_auc": 0.999902,
+        "brier_score": 0.002596,
+        "ece": 0.002342,
+        "fpr": 0.000853,
+        "fnr": 0.009325,
+        "confusion_matrix": {
+          "tn": 26941,
+          "fp": 23,
+          "fn": 186,
+          "tp": 19761
+        }
+      },
+      "v21_missed_fn_caught": 6,
+      "v21_missed_fn_total": 36,
+      "hannousse_partial": {
+        "n": 8281,
+        "threshold": 0.7,
+        "accuracy": 0.804734,
+        "precision": 0.829466,
+        "recall": 0.746603,
+        "f1": 0.785856,
+        "roc_auc": 0.878977,
+        "pr_auc": 0.859955,
+        "brier_score": 0.151565,
+        "ece": 0.100383,
+        "fpr": 0.14163,
+        "fnr": 0.253397,
+        "confusion_matrix": {
+          "tn": 3697,
+          "fp": 610,
+          "fn": 1007,
+          "tp": 2967
+        }
+      },
+      "hannousse_http_legit_fp": 476,
+      "hannousse_http_legit_total": 2308,
+      "http_flip_test": {
+        "n_benign_info": 200,
+        "benign_fpr_https": 0.03,
+        "benign_fpr_http_flipped": 0.145,
+        "benign_mean_prob_delta": 0.1405,
+        "n_phish_cred_pay": 200,
+        "phish_recall_https": 0.52,
+        "phish_recall_http_flipped": 0.885,
+        "phish_mean_prob_delta": 0.2914
+      },
+      "live_legit_fp": 0,
+      "live_legit_total": 24,
+      "live_legit_max_prob": 0.047505,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.047505
+        },
+        {
+          "url": "https://www.google.com/about/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000304
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000335
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.003559
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.003559
+        },
+        {
+          "url": "https://github.com/python/cpython",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000945
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00106
+        },
+        {
+          "url": "https://www.bbc.com/news",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000984
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000196
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000374
+        },
+        {
+          "url": "https://docs.python.org/3/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.005027
+        },
+        {
+          "url": "https://docs.python.org/3/library/urllib.parse.html",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002815
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00018
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001477
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001335
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000652
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000103
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000215
+        },
+        {
+          "url": "https://www.iana.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.013302
+        },
+        {
+          "url": "https://www.gnu.org",
+          "status": "timeout",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001417
+        },
+        {
+          "url": "https://pypi.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000613
+        },
+        {
+          "url": "https://fastapi.tiangolo.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.019831
+        },
+        {
+          "url": "https://streamlit.io",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002295
+        },
+        {
+          "url": "https://react.dev",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.011129
+        }
+      ],
+      "phish_fixtures_tp": 10,
+      "phish_fixtures_total": 12,
+      "phish_fixtures_min_prob": 0.227314,
+      "threshold_selection": {
+        "chosen_threshold": 0.7,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.99701,
+        "val_fpr_at_chosen": 0.001658,
+        "val_tpr_at_chosen": 0.99625,
+        "global_f1_max_threshold": 0.7,
+        "global_f1_max": 0.99701,
+        "youden_j_threshold": 0.7,
+        "youden_j": 0.994592
+      }
+    },
+    "V3-Exp5_ensemble": {
+      "name": "V3-Exp5_ensemble",
+      "data_mode": "fusion",
+      "family": "ensemble_lgbm_xgb_hgb",
+      "use_monotone": false,
+      "n_features": 48,
+      "features": [
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "IsResponsive",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "PageTrustSignals",
+        "PasswordNoCopyright",
+        "TLD"
+      ],
+      "http_aug_rows": 1805,
+      "calibrator_type": "temperature",
+      "calibrator_scores": {
+        "raw": {
+          "val_brier": 0.002497,
+          "val_ece": 0.005374
+        },
+        "temperature": {
+          "val_brier": 0.002438,
+          "val_ece": 0.003529
+        },
+        "platt": {
+          "val_brier": 0.00317,
+          "val_ece": 0.004431
+        },
+        "isotonic": {
+          "val_brier": 0.003218,
+          "val_ece": 0.004311
+        }
+      },
+      "threshold": 0.8,
+      "pp_doubly_disjoint_test": {
+        "n": 3767,
+        "threshold": 0.8,
+        "accuracy": 0.830369,
+        "precision": 0.959831,
+        "recall": 0.601723,
+        "f1": 0.739715,
+        "roc_auc": 0.947353,
+        "pr_auc": 0.931524,
+        "brier_score": 0.10381,
+        "ece": 0.090673,
+        "fpr": 0.016829,
+        "fnr": 0.398277,
+        "confusion_matrix": {
+          "tn": 2220,
+          "fp": 38,
+          "fn": 601,
+          "tp": 908
+        }
+      },
+      "pp_full_temporal_test": {
+        "n": 5987,
+        "threshold": 0.8,
+        "accuracy": 0.871555,
+        "precision": 0.969501,
+        "recall": 0.697468,
+        "f1": 0.811288,
+        "roc_auc": 0.96562,
+        "pr_auc": 0.956155,
+        "brier_score": 0.078223,
+        "ece": 0.062349,
+        "fpr": 0.014377,
+        "fnr": 0.302532,
+        "confusion_matrix": {
+          "tn": 3565,
+          "fp": 52,
+          "fn": 717,
+          "tp": 1653
+        }
+      },
+      "phiusiil_test": {
+        "n": 46911,
+        "threshold": 0.8,
+        "accuracy": 0.995033,
+        "precision": 0.999341,
+        "recall": 0.988971,
+        "f1": 0.994129,
+        "roc_auc": 0.999927,
+        "pr_auc": 0.999911,
+        "brier_score": 0.002343,
+        "ece": 0.001891,
+        "fpr": 0.000482,
+        "fnr": 0.011029,
+        "confusion_matrix": {
+          "tn": 26951,
+          "fp": 13,
+          "fn": 220,
+          "tp": 19727
+        }
+      },
+      "v21_missed_fn_caught": 5,
+      "v21_missed_fn_total": 36,
+      "hannousse_partial": {
+        "n": 8281,
+        "threshold": 0.8,
+        "accuracy": 0.816206,
+        "precision": 0.80197,
+        "recall": 0.819326,
+        "f1": 0.810555,
+        "roc_auc": 0.884458,
+        "pr_auc": 0.869446,
+        "brier_score": 0.173111,
+        "ece": 0.159731,
+        "fpr": 0.186673,
+        "fnr": 0.180674,
+        "confusion_matrix": {
+          "tn": 3503,
+          "fp": 804,
+          "fn": 718,
+          "tp": 3256
+        }
+      },
+      "hannousse_http_legit_fp": 674,
+      "hannousse_http_legit_total": 2308,
+      "http_flip_test": {
+        "n_benign_info": 200,
+        "benign_fpr_https": 0.025,
+        "benign_fpr_http_flipped": 0.115,
+        "benign_mean_prob_delta": 0.1436,
+        "n_phish_cred_pay": 200,
+        "phish_recall_https": 0.45,
+        "phish_recall_http_flipped": 0.845,
+        "phish_mean_prob_delta": 0.2626
+      },
+      "live_legit_fp": 0,
+      "live_legit_total": 24,
+      "live_legit_max_prob": 0.036144,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.036144
+        },
+        {
+          "url": "https://www.google.com/about/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000322
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00017
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002087
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002087
+        },
+        {
+          "url": "https://github.com/python/cpython",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001616
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000811
+        },
+        {
+          "url": "https://www.bbc.com/news",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000501
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000192
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000228
+        },
+        {
+          "url": "https://docs.python.org/3/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.004192
+        },
+        {
+          "url": "https://docs.python.org/3/library/urllib.parse.html",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001527
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000178
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001456
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001187
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00056
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 9.4e-05
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000109
+        },
+        {
+          "url": "https://www.iana.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.010289
+        },
+        {
+          "url": "https://www.gnu.org",
+          "status": "timeout",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000876
+        },
+        {
+          "url": "https://pypi.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.000479
+        },
+        {
+          "url": "https://fastapi.tiangolo.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.023119
+        },
+        {
+          "url": "https://streamlit.io",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001555
+        },
+        {
+          "url": "https://react.dev",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.0169
+        }
+      ],
+      "phish_fixtures_tp": 10,
+      "phish_fixtures_total": 12,
+      "phish_fixtures_min_prob": 0.095033,
+      "threshold_selection": {
+        "chosen_threshold": 0.8,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.997125,
+        "val_fpr_at_chosen": 0.001047,
+        "val_tpr_at_chosen": 0.995664,
+        "global_f1_max_threshold": 0.8,
+        "global_f1_max": 0.997125,
+        "youden_j_threshold": 0.7,
+        "youden_j": 0.99471
+      }
+    },
+    "V3-Exp5b_full61_pp_ensemble": {
+      "name": "V3-Exp5b_full61_pp_ensemble",
+      "data_mode": "pp_only",
+      "family": "ensemble_lgbm_xgb_hgb",
+      "use_monotone": true,
+      "n_features": 61,
+      "features": [
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "IsResponsive",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "PageTrustSignals",
+        "PasswordNoCopyright",
+        "TLD",
+        "InsecurePasswordOrForm",
+        "HasSuspiciousCMSPath",
+        "HasDynamicScriptInAssetDir",
+        "BrandInPathMismatch",
+        "PathCredentialKeyword",
+        "HasOpenRedirectParam",
+        "DomainBrandTyposquatScore",
+        "TitleHostBrandMismatch",
+        "HasMetaRefreshExternal",
+        "HasObfuscatedJS",
+        "PasswordExternalForm",
+        "ExternalAssetRatio",
+        "CrossDomainLinkSkew"
+      ],
+      "http_aug_rows": 707,
+      "calibrator_type": "temperature",
+      "calibrator_scores": {
+        "raw": {
+          "val_brier": 0.01086,
+          "val_ece": 0.030788
+        },
+        "temperature": {
+          "val_brier": 0.010766,
+          "val_ece": 0.029611
+        },
+        "platt": {
+          "val_brier": 0.016414,
+          "val_ece": 0.032984
+        },
+        "isotonic": {
+          "val_brier": 0.019333,
+          "val_ece": 0.027514
+        }
+      },
+      "threshold": 0.873947,
+      "pp_doubly_disjoint_test": {
+        "n": 3767,
+        "threshold": 0.873947,
+        "accuracy": 0.804354,
+        "precision": 0.967312,
+        "recall": 0.52949,
+        "f1": 0.684368,
+        "roc_auc": 0.967908,
+        "pr_auc": 0.953503,
+        "brier_score": 0.076313,
+        "ece": 0.062161,
+        "fpr": 0.011957,
+        "fnr": 0.47051,
+        "confusion_matrix": {
+          "tn": 2231,
+          "fp": 27,
+          "fn": 710,
+          "tp": 799
+        }
+      },
+      "pp_full_temporal_test": {
+        "n": 5987,
+        "threshold": 0.873947,
+        "accuracy": 0.857692,
+        "precision": 0.98038,
+        "recall": 0.653586,
+        "f1": 0.784304,
+        "roc_auc": 0.980583,
+        "pr_auc": 0.973111,
+        "brier_score": 0.055104,
+        "ece": 0.041531,
+        "fpr": 0.008571,
+        "fnr": 0.346414,
+        "confusion_matrix": {
+          "tn": 3586,
+          "fp": 31,
+          "fn": 821,
+          "tp": 1549
+        }
+      },
+      "phiusiil_test": {
+        "n": 46911,
+        "threshold": 0.873947,
+        "accuracy": 0.867579,
+        "precision": 0.945565,
+        "recall": 0.730636,
+        "f1": 0.824321,
+        "roc_auc": 0.975773,
+        "pr_auc": 0.963583,
+        "brier_score": 0.066021,
+        "ece": 0.061306,
+        "fpr": 0.031116,
+        "fnr": 0.269364,
+        "confusion_matrix": {
+          "tn": 26125,
+          "fp": 839,
+          "fn": 5373,
+          "tp": 14574
+        }
+      },
+      "v21_missed_fn_caught": 11,
+      "v21_missed_fn_total": 36,
+      "hannousse_partial": {
+        "n": 8281,
+        "threshold": 0.873947,
+        "accuracy": 0.688685,
+        "precision": 0.873262,
+        "recall": 0.410921,
+        "f1": 0.558864,
+        "roc_auc": 0.824755,
+        "pr_auc": 0.815923,
+        "brier_score": 0.198953,
+        "ece": 0.157412,
+        "fpr": 0.055027,
+        "fnr": 0.589079,
+        "confusion_matrix": {
+          "tn": 4070,
+          "fp": 237,
+          "fn": 2341,
+          "tp": 1633
+        }
+      },
+      "hannousse_http_legit_fp": 148,
+      "hannousse_http_legit_total": 2308,
+      "http_flip_test": {
+        "n_benign_info": 200,
+        "benign_fpr_https": 0.02,
+        "benign_fpr_http_flipped": 0.02,
+        "benign_mean_prob_delta": 0.0213,
+        "n_phish_cred_pay": 200,
+        "phish_recall_https": 0.435,
+        "phish_recall_http_flipped": 0.785,
+        "phish_mean_prob_delta": 0.1699
+      },
+      "live_legit_fp": 0,
+      "live_legit_total": 24,
+      "live_legit_max_prob": 0.162624,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.023512
+        },
+        {
+          "url": "https://www.google.com/about/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.020698
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001167
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.007172
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.007172
+        },
+        {
+          "url": "https://github.com/python/cpython",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002502
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001536
+        },
+        {
+          "url": "https://www.bbc.com/news",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.001142
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.003905
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.002275
+        },
+        {
+          "url": "https://docs.python.org/3/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.027372
+        },
+        {
+          "url": "https://docs.python.org/3/library/urllib.parse.html",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.008139
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.016547
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.11374
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.030352
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.024695
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.003305
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.004436
+        },
+        {
+          "url": "https://www.iana.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.125889
+        },
+        {
+          "url": "https://www.gnu.org",
+          "status": "timeout",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.005686
+        },
+        {
+          "url": "https://pypi.org",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.00718
+        },
+        {
+          "url": "https://fastapi.tiangolo.com",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.017466
+        },
+        {
+          "url": "https://streamlit.io",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.043552
+        },
+        {
+          "url": "https://react.dev",
+          "status": "ok",
+          "verdict": "Legitimate",
+          "prob": 0.162624
+        }
+      ],
+      "phish_fixtures_tp": 9,
+      "phish_fixtures_total": 12,
+      "phish_fixtures_min_prob": 0.587349,
+      "threshold_selection": {
+        "chosen_threshold": 0.873947,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.97989,
+        "val_fpr_at_chosen": 0.004444,
+        "val_tpr_at_chosen": 0.965766,
+        "global_f1_max_threshold": 0.756916,
+        "global_f1_max": 0.995508,
+        "youden_j_threshold": 0.756916,
+        "youden_j": 0.992272
+      }
+    }
+  }
+}

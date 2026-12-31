@@ -1,0 +1,610 @@
+{
+  "generated_at": "2026-12-27T06:14:21+00:00",
+  "v3_model": {
+    "variant_name": "V3_full61_ensemble",
+    "n_features": 61,
+    "threshold": 0.539709,
+    "calibrator": "isotonic",
+    "sha256": "2695438063C8B65FC4C1ECA0DE88083AC32AAA8666708A9020A1ACA477ECA8C5"
+  },
+  "legacy_integrity": {
+    "v1": {
+      "path": "phishing_model.joblib",
+      "sha256": "803384B57A2DC3E4E0CABA1AAB1874EC483DDC91C75F70A70FD2506B1C9EB26C",
+      "unchanged": true
+    },
+    "v2": {
+      "path": "models/phishing_model_v2.joblib",
+      "sha256": "77917A0E3EA562F0BDF4B9BFBFF40854846C5BC1026361C13812C770BF3A0D69",
+      "unchanged": true
+    },
+    "v2.1": {
+      "path": "models/phishing_model_v2_1.joblib",
+      "sha256": "D06008912802CA859876D770DCC84756F256E178D16515F8FAF15C11A7538C36",
+      "unchanged": true
+    }
+  },
+  "phiusiil_test": {
+    "v2_1": {
+      "n": 46911,
+      "threshold": 0.9,
+      "accuracy": 0.998593,
+      "precision": 0.998496,
+      "recall": 0.998195,
+      "f1": 0.998345,
+      "roc_auc": 0.999975,
+      "pr_auc": 0.99997,
+      "brier_score": 0.001444,
+      "ece": 0.001685,
+      "fpr": 0.001113,
+      "fnr": 0.001805,
+      "confusion_matrix": {
+        "tn": 26934,
+        "fp": 30,
+        "fn": 36,
+        "tp": 19911
+      }
+    },
+    "v3": {
+      "n": 46911,
+      "threshold": 0.539709,
+      "accuracy": 0.896932,
+      "precision": 0.806531,
+      "recall": 0.996691,
+      "f1": 0.891585,
+      "roc_auc": 0.967812,
+      "pr_auc": 0.937863,
+      "brier_score": 0.077797,
+      "ece": 0.08869,
+      "fpr": 0.176865,
+      "fnr": 0.003309,
+      "confusion_matrix": {
+        "tn": 22195,
+        "fp": 4769,
+        "fn": 66,
+        "tp": 19881
+      }
+    }
+  },
+  "v2_1_missed_fn_analysis": {
+    "caught": 30,
+    "total": 36,
+    "details": [
+      {
+        "url": "https://resultado0730.coop/",
+        "v2_1_prob": 0.37624,
+        "v3_prob": 0.75,
+        "v3_caught": true
+      },
+      {
+        "url": "https://solovision.net/io/citizensbankonline.com_deathshortencode/w/",
+        "v2_1_prob": 0.66972,
+        "v3_prob": 0.92857,
+        "v3_caught": true
+      },
+      {
+        "url": "https://promericaenlineacitacr.webnode.es/inicio-de-sesion/",
+        "v2_1_prob": 0.46789,
+        "v3_prob": 0.97222,
+        "v3_caught": true
+      },
+      {
+        "url": "https://uniswap.vote/",
+        "v2_1_prob": 0.08284,
+        "v3_prob": 0.97222,
+        "v3_caught": true
+      },
+      {
+        "url": "https://correo.arssys-es.roilois.de/",
+        "v2_1_prob": 0.69193,
+        "v3_prob": 0.84848,
+        "v3_caught": true
+      },
+      {
+        "url": "https://coins-arbitrum.com/",
+        "v2_1_prob": 0.35248,
+        "v3_prob": 0.66667,
+        "v3_caught": true
+      },
+      {
+        "url": "https://uverdnes.cz/",
+        "v2_1_prob": 0.00265,
+        "v3_prob": 0.83333,
+        "v3_caught": true
+      },
+      {
+        "url": "https://humanrights.mw/bin-cli/==-/autolink-cp/cpwbmail.php",
+        "v2_1_prob": 0.81526,
+        "v3_prob": 0.97222,
+        "v3_caught": true
+      },
+      {
+        "url": "https://tribalguruji.com/wp-includes/vt-tr/orange/customer_center/customer-idpp00c134/login.php",
+        "v2_1_prob": 0.8314,
+        "v3_prob": 0.66667,
+        "v3_caught": true
+      },
+      {
+        "url": "https://tribalguruji.com/wp-includes/vt-tr/orange/customer_center/customer-idpp00c769/login.php",
+        "v2_1_prob": 0.8314,
+        "v3_prob": 0.66667,
+        "v3_caught": true
+      },
+      {
+        "url": "https://airwickairconditioning.com.au/wp-includes/content/content.php",
+        "v2_1_prob": 0.002,
+        "v3_prob": 0.09091,
+        "v3_caught": false
+      },
+      {
+        "url": "https://wvvzonadingital.com",
+        "v2_1_prob": 0.64562,
+        "v3_prob": 0.84848,
+        "v3_caught": true
+      },
+      {
+        "url": "https://tanmou.ucsbcc.cn",
+        "v2_1_prob": 0.84358,
+        "v3_prob": 0.84848,
+        "v3_caught": true
+      },
+      {
+        "url": "https://rgb-events.nl/ibk-webclientes",
+        "v2_1_prob": 0.35079,
+        "v3_prob": 0.09091,
+        "v3_caught": false
+      },
+      {
+        "url": "https://apkeasy.com/go-tengo/com-tengohonduras-appastra/",
+        "v2_1_prob": 0.64893,
+        "v3_prob": 0.83333,
+        "v3_caught": true
+      },
+      {
+        "url": "https://bobrentalcuracao.com/chase/",
+        "v2_1_prob": 0.25902,
+        "v3_prob": 0.30435,
+        "v3_caught": false
+      },
+      {
+        "url": "https://varrock.click/wp-content/americanexpeess.com.apx/amexnew/verify-card.php",
+        "v2_1_prob": 0.70754,
+        "v3_prob": 1.0,
+        "v3_caught": true
+      },
+      {
+        "url": "https://newhopedubai.ae/css/auth/51d18faa/billing.php?token=51d18faa&local=il",
+        "v2_1_prob": 0.80614,
+        "v3_prob": 1.0,
+        "v3_caught": true
+      },
+      {
+        "url": "https://actonpropertygroup.com/",
+        "v2_1_prob": 0.84945,
+        "v3_prob": 0.84848,
+        "v3_caught": true
+      },
+      {
+        "url": "https://netex-24.net",
+        "v2_1_prob": 0.04085,
+        "v3_prob": 0.84848,
+        "v3_caught": true
+      },
+      {
+        "url": "https://whatuisapp.com/",
+        "v2_1_prob": 0.12393,
+        "v3_prob": 0.83333,
+        "v3_caught": true
+      },
+      {
+        "url": "https://lalkitaab.com/",
+        "v2_1_prob": 0.00314,
+        "v3_prob": 0.30435,
+        "v3_caught": false
+      },
+      {
+        "url": "https://invision.gr/css/dhl/card.php",
+        "v2_1_prob": 0.00021,
+        "v3_prob": 0.97222,
+        "v3_caught": true
+      },
+      {
+        "url": "https://xyhasfcu.com/",
+        "v2_1_prob": 0.47098,
+        "v3_prob": 0.66667,
+        "v3_caught": true
+      },
+      {
+        "url": "https://ogrodowoo.pl/",
+        "v2_1_prob": 0.89542,
+        "v3_prob": 1.0,
+        "v3_caught": true
+      },
+      {
+        "url": "https://kundenservicedhl.de/",
+        "v2_1_prob": 0.87878,
+        "v3_prob": 1.0,
+        "v3_caught": true
+      },
+      {
+        "url": "https://www.mateemask.net/",
+        "v2_1_prob": 0.00893,
+        "v3_prob": 0.83333,
+        "v3_caught": true
+      },
+      {
+        "url": "https://bestbuyhub.co.uk/qaokmmmmmmmm/odrivex/",
+        "v2_1_prob": 0.46056,
+        "v3_prob": 0.44444,
+        "v3_caught": false
+      },
+      {
+        "url": "https://wvwvwtelebaking.com",
+        "v2_1_prob": 0.67967,
+        "v3_prob": 0.84848,
+        "v3_caught": true
+      },
+      {
+        "url": "https://amente-gouv.com/app/pages/index.php",
+        "v2_1_prob": 0.82381,
+        "v3_prob": 0.97222,
+        "v3_caught": true
+      },
+      {
+        "url": "https://dothiper.com",
+        "v2_1_prob": 0.35128,
+        "v3_prob": 0.66667,
+        "v3_caught": true
+      },
+      {
+        "url": "https://programaciondecitacoopealianza.webnode.es/",
+        "v2_1_prob": 0.17986,
+        "v3_prob": 0.97222,
+        "v3_caught": true
+      },
+      {
+        "url": "https://www.corporatedefenseetl.com",
+        "v2_1_prob": 0.85931,
+        "v3_prob": 0.84848,
+        "v3_caught": true
+      },
+      {
+        "url": "https://dayanerose.com/royal%20credit%20union/index.html",
+        "v2_1_prob": 0.80176,
+        "v3_prob": 0.37223,
+        "v3_caught": false
+      },
+      {
+        "url": "https://cultureseasons.ru/ch/sw/index.php",
+        "v2_1_prob": 0.15064,
+        "v3_prob": 0.84848,
+        "v3_caught": true
+      },
+      {
+        "url": "https://lookingbeautifulall-ways.com/wp-content/plugins/download-plugin/yitghc/deactivation/source/",
+        "v2_1_prob": 0.74116,
+        "v3_prob": 0.66667,
+        "v3_caught": true
+      }
+    ]
+  },
+  "phreshphish_doubly_disjoint_temporal_test": {
+    "v2_1": {
+      "n": 3447,
+      "threshold": 0.9,
+      "accuracy": 0.793444,
+      "precision": 0.759382,
+      "recall": 0.728299,
+      "f1": 0.743516,
+      "roc_auc": 0.860326,
+      "pr_auc": 0.809202,
+      "brier_score": 0.203496,
+      "ece": 0.196908,
+      "fpr": 0.161084,
+      "fnr": 0.271701,
+      "confusion_matrix": {
+        "tn": 1703,
+        "fp": 327,
+        "fn": 385,
+        "tp": 1032
+      }
+    },
+    "v3": {
+      "n": 3447,
+      "threshold": 0.539709,
+      "accuracy": 0.914418,
+      "precision": 0.931538,
+      "recall": 0.854622,
+      "f1": 0.891424,
+      "roc_auc": 0.971973,
+      "pr_auc": 0.957598,
+      "brier_score": 0.066898,
+      "ece": 0.042449,
+      "fpr": 0.043842,
+      "fnr": 0.145378,
+      "confusion_matrix": {
+        "tn": 1941,
+        "fp": 89,
+        "fn": 206,
+        "tp": 1211
+      }
+    }
+  },
+  "hannousse_2021_partial_stress": {
+    "v2_1": {
+      "n": 8281,
+      "threshold": 0.9,
+      "accuracy": 0.655718,
+      "precision": 0.586186,
+      "recall": 0.960996,
+      "f1": 0.728191,
+      "roc_auc": 0.845583,
+      "pr_auc": 0.82802,
+      "brier_score": 0.344395,
+      "ece": 0.34047,
+      "fpr": 0.625958,
+      "fnr": 0.039004,
+      "confusion_matrix": {
+        "tn": 1611,
+        "fp": 2696,
+        "fn": 155,
+        "tp": 3819
+      }
+    },
+    "v3": {
+      "n": 8281,
+      "threshold": 0.539709,
+      "accuracy": 0.673469,
+      "precision": 0.600411,
+      "recall": 0.95546,
+      "f1": 0.737425,
+      "roc_auc": 0.841316,
+      "pr_auc": 0.803642,
+      "brier_score": 0.209275,
+      "ece": 0.190446,
+      "fpr": 0.586719,
+      "fnr": 0.04454,
+      "confusion_matrix": {
+        "tn": 1780,
+        "fp": 2527,
+        "fn": 177,
+        "tp": 3797
+      }
+    },
+    "http_legit_total": 2308,
+    "v2_1_http_legit_fp": 2305,
+    "v3_http_legit_fp": 1552,
+    "http_fp_reduction_pct": 32.7
+  },
+  "http_flip_sensitivity": {
+    "v2_1": {
+      "n_benign_info": 200,
+      "benign_fpr_https": 0.155,
+      "benign_fpr_http_flipped": 0.99,
+      "benign_mean_prob_delta": 0.7814,
+      "n_phish_cred_pay": 200,
+      "phish_recall_https": 0.455,
+      "phish_recall_http_flipped": 1.0,
+      "phish_mean_prob_delta": 0.4877
+    },
+    "v3": {
+      "n_benign_info": 200,
+      "benign_fpr_https": 0.055,
+      "benign_fpr_http_flipped": 0.08,
+      "benign_mean_prob_delta": 0.0212,
+      "n_phish_cred_pay": 200,
+      "phish_recall_https": 0.865,
+      "phish_recall_http_flipped": 0.975,
+      "phish_mean_prob_delta": 0.1188
+    }
+  },
+  "three_outcome_gate": {
+    "hannousse_uta": 8281,
+    "hannousse_total": 8281,
+    "failure_modes_uta": 7,
+    "failure_modes_total": 7
+  },
+  "live_legit_summary": {
+    "fp": 1,
+    "total": 26,
+    "max_prob": 0.75,
+    "details": [
+      {
+        "url": "https://www.google.com",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.050847
+      },
+      {
+        "url": "https://www.google.com/about/",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.050847
+      },
+      {
+        "url": "https://www.wikipedia.org",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://github.com",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://www.github.com",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://github.com/python/cpython",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://www.bbc.com",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://www.bbc.com/news",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://www.python.org",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://www.python.org/downloads/",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://docs.python.org/3/",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.009524
+      },
+      {
+        "url": "https://docs.python.org/3/library/urllib.parse.html",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://www.mozilla.org",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.050847
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.009524
+      },
+      {
+        "url": "https://www.mit.edu",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.009524
+      },
+      {
+        "url": "https://www.nasa.gov",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://www.ietf.org",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://www.iana.org",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.089109
+      },
+      {
+        "url": "https://www.gnu.org",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.009524
+      },
+      {
+        "url": "https://www.apache.org",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.0
+      },
+      {
+        "url": "https://pypi.org",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.009524
+      },
+      {
+        "url": "https://fastapi.tiangolo.com",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.050847
+      },
+      {
+        "url": "https://streamlit.io",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.089109
+      },
+      {
+        "url": "https://react.dev",
+        "status": "ok",
+        "verdict": "Legitimate",
+        "prob": 0.2
+      },
+      {
+        "url": "http://info.cern.ch",
+        "status": "ok",
+        "verdict": "Phishing",
+        "prob": 0.75
+      }
+    ]
+  },
+  "phish_fixtures_summary": {
+    "tp": 12,
+    "total": 12,
+    "min_prob": 0.636364
+  },
+  "acceptance_gates": {
+    "in_dist_phiusiil": {
+      "pass": false,
+      "detail": "F1=0.8916 (>=0.9980), FPR=0.1769 (<=0.0015), AUC=0.96781 (>=0.9999)"
+    },
+    "independent_phreshphish_beats_v2_1": {
+      "pass": false,
+      "detail": "F1 0.7435->0.8914, FPR 0.1611->0.0438, Rec 0.8546"
+    },
+    "http_fp_reduction_ge_50pct": {
+      "pass": false,
+      "detail": "Hannousse HTTP legit FP 2305->1552 (+32.7%), FlipPhishRec 1.000->0.975"
+    },
+    "compromised_fn_recall_improved": {
+      "pass": true,
+      "detail": "Caught 30/36 previously missed V2.1 PhiUSIIL FNs"
+    },
+    "live_legit_zero_fp": {
+      "pass": false,
+      "detail": "Live FP = 1/26 (maxP=0.7500)"
+    },
+    "calibration_improved_vs_v2_1": {
+      "pass": false,
+      "detail": "PhiUSIIL Brier 0.00144->0.07780, ECE 0.00169->0.08869"
+    },
+    "three_outcome_gate_strict": {
+      "pass": true,
+      "detail": "Hannousse UTA=8281/8281, failure-modes UTA=7/7"
+    },
+    "legacy_hashes_unchanged": {
+      "pass": true,
+      "detail": "V1, V2, and V2.1 SHA-256 verified identical"
+    }
+  },
+  "all_acceptance_gates_pass": false
+}

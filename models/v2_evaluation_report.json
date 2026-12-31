@@ -1,0 +1,1669 @@
+{
+  "generated_at": "2026-12-26T19:38:59+00:00",
+  "winner": "v2_core_aug",
+  "dataset_summary": {
+    "source": "UCI ML Repository #967 (PhiUSIIL Phishing URL Dataset)",
+    "csv_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "raw_rows": 235795,
+    "dedup_rows": 235370,
+    "excluded_benchmark_rows": 809,
+    "train_rows": 150105,
+    "val_rows": 37543,
+    "test_rows": 46913,
+    "train_domains": 110187,
+    "val_domains": 27573,
+    "test_domains": 34454,
+    "used_train_augmentation": true,
+    "aug_rows_if_used": 3000
+  },
+  "v1_baseline": {
+    "note": "Evaluated on the same test split; V1 may have seen some of these domains during its original training (optimistic upper bound for V1).",
+    "threshold": 2.149824953952052e-05,
+    "test_metrics": {
+      "threshold": 2.149824953952052e-05,
+      "precision": 0.997999,
+      "recall": 1.0,
+      "f1": 0.998998,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "fpr": 0.001483,
+      "fnr": 0.0,
+      "confusion_matrix": {
+        "tn": 26925,
+        "fp": 40,
+        "fn": 0,
+        "tp": 19948
+      }
+    },
+    "external_eval": {
+      "live_legit_total": 12,
+      "live_legit_fp": 5,
+      "live_legit_fpr": 0.4167,
+      "live_legit_details": [
+        {
+          "url": "https://www.google.com",
+          "status": "ok (60/60)",
+          "verdict": "Phishing",
+          "prob": 0.99999662
+        },
+        {
+          "url": "https://www.wikipedia.org",
+          "status": "ok (60/60)",
+          "verdict": "Legitimate",
+          "prob": 1.518e-05
+        },
+        {
+          "url": "https://github.com",
+          "status": "ok (60/60)",
+          "verdict": "Phishing",
+          "prob": 0.99999994
+        },
+        {
+          "url": "https://www.github.com",
+          "status": "ok (60/60)",
+          "verdict": "Phishing",
+          "prob": 0.99859592
+        },
+        {
+          "url": "https://www.bbc.com",
+          "status": "ok (60/60)",
+          "verdict": "Phishing",
+          "prob": 0.99962147
+        },
+        {
+          "url": "https://www.python.org",
+          "status": "ok (60/60)",
+          "verdict": "Legitimate",
+          "prob": 0.0
+        },
+        {
+          "url": "https://www.mozilla.org",
+          "status": "ok (60/60)",
+          "verdict": "Legitimate",
+          "prob": 0.0
+        },
+        {
+          "url": "https://www.mit.edu",
+          "status": "ok (60/60)",
+          "verdict": "Legitimate",
+          "prob": 0.0
+        },
+        {
+          "url": "https://www.nasa.gov",
+          "status": "ok (60/60)",
+          "verdict": "Legitimate",
+          "prob": 1e-08
+        },
+        {
+          "url": "https://www.ietf.org",
+          "status": "ok (60/60)",
+          "verdict": "Legitimate",
+          "prob": 0.0
+        },
+        {
+          "url": "https://www.w3.org",
+          "status": "skipped (http_error)",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.apache.org",
+          "status": "ok (60/60)",
+          "verdict": "Legitimate",
+          "prob": 0.0
+        },
+        {
+          "url": "https://www.wikipedia.org/wiki/Phishing",
+          "status": "skipped (http_error)",
+          "verdict": "SKIPPED",
+          "prob": null
+        },
+        {
+          "url": "https://www.python.org/downloads/",
+          "status": "ok (60/60)",
+          "verdict": "Phishing",
+          "prob": 0.48574498
+        }
+      ],
+      "phish_total": 10,
+      "phish_tp": 10,
+      "phish_recall": 1.0,
+      "phish_details": [
+        {
+          "label": "ip_paypal_lure",
+          "url": "http://192.0.2.45/paypal/login?account=verify&id=91",
+          "verdict": "Phishing",
+          "prob": 1.0
+        },
+        {
+          "label": "cred_harvest_xyz",
+          "url": "http://secure-account-update-verify.xyz/auth/signin",
+          "verdict": "Phishing",
+          "prob": 1.0
+        },
+        {
+          "label": "ms_spoof_top",
+          "url": "https://login-microsoft-secure.top/office365?user=test",
+          "verdict": "Phishing",
+          "prob": 1.0
+        },
+        {
+          "label": "crypto_airdrop_gq",
+          "url": "http://free-crypto-airdrop.gq/claim",
+          "verdict": "Phishing",
+          "prob": 1.0
+        },
+        {
+          "label": "rich_bank_clone",
+          "url": "https://www.chase-secure-verify.com/login",
+          "verdict": "Phishing",
+          "prob": 0.99991799
+        },
+        {
+          "label": "rich_google_clone",
+          "url": "https://www.g00gle-signin.com",
+          "verdict": "Phishing",
+          "prob": 0.9816594
+        },
+        {
+          "label": "obfuscated_url_lure",
+          "url": "http://bank-alert.info/login%20verify%2Fauth?session=99182&token=ab12",
+          "verdict": "Phishing",
+          "prob": 1.0
+        },
+        {
+          "label": "subdomain_spoof",
+          "url": "https://secure.apple.verify.account-update.net/signin",
+          "verdict": "Phishing",
+          "prob": 1.0
+        },
+        {
+          "label": "minimal_dead_phish",
+          "url": "http://198.51.100.7/webscr",
+          "verdict": "Phishing",
+          "prob": 1.0
+        },
+        {
+          "label": "open_redirect_phish",
+          "url": "https://www.redirect-hub.com/url?q=https://steal-creds.xyz/login&sa=d",
+          "verdict": "Phishing",
+          "prob": 1.0
+        }
+      ]
+    }
+  },
+  "v2_candidates": {
+    "v2_with_lines": {
+      "features": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "PathLength",
+        "PathDepth",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "LineOfCode",
+        "LargestLineLength",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "TrustSignals",
+        "PasswordNoCopyright",
+        "TLD"
+      ],
+      "n_features": 60,
+      "used_train_augmentation": false,
+      "threshold_selection": {
+        "chosen_threshold": 0.5,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.999749,
+        "val_fpr_at_chosen": 0.000139,
+        "val_tpr_at_chosen": 0.999687,
+        "global_f1_max_threshold": 0.5,
+        "global_f1_max": 0.999749,
+        "youden_j_threshold": 0.5,
+        "youden_j": 0.999548
+      },
+      "test_metrics": {
+        "threshold": 0.5,
+        "precision": 0.99985,
+        "recall": 0.999449,
+        "f1": 0.999649,
+        "roc_auc": 0.999999,
+        "pr_auc": 0.999999,
+        "fpr": 0.000111,
+        "fnr": 0.000551,
+        "confusion_matrix": {
+          "tn": 26962,
+          "fp": 3,
+          "fn": 11,
+          "tp": 19937
+        }
+      },
+      "external_eval": {
+        "live_legit_total": 12,
+        "live_legit_fp": 1,
+        "live_legit_fpr": 0.0833,
+        "live_legit_details": [
+          {
+            "url": "https://www.google.com",
+            "status": "ok (60/60)",
+            "verdict": "Phishing",
+            "prob": 0.98124159
+          },
+          {
+            "url": "https://www.wikipedia.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.00122874
+          },
+          {
+            "url": "https://github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.0484313
+          },
+          {
+            "url": "https://www.github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.0484313
+          },
+          {
+            "url": "https://www.bbc.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.17181194
+          },
+          {
+            "url": "https://www.python.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 8.74e-06
+          },
+          {
+            "url": "https://www.mozilla.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 8.61e-06
+          },
+          {
+            "url": "https://www.mit.edu",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 4.008e-05
+          },
+          {
+            "url": "https://www.nasa.gov",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.00018152
+          },
+          {
+            "url": "https://www.ietf.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 6.88e-06
+          },
+          {
+            "url": "https://www.w3.org",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.apache.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 7.14e-06
+          },
+          {
+            "url": "https://www.wikipedia.org/wiki/Phishing",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.python.org/downloads/",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.49732663
+          }
+        ],
+        "phish_total": 10,
+        "phish_tp": 10,
+        "phish_recall": 1.0,
+        "phish_details": [
+          {
+            "label": "ip_paypal_lure",
+            "url": "http://192.0.2.45/paypal/login?account=verify&id=91",
+            "verdict": "Phishing",
+            "prob": 0.9999375
+          },
+          {
+            "label": "cred_harvest_xyz",
+            "url": "http://secure-account-update-verify.xyz/auth/signin",
+            "verdict": "Phishing",
+            "prob": 0.99991941
+          },
+          {
+            "label": "ms_spoof_top",
+            "url": "https://login-microsoft-secure.top/office365?user=test",
+            "verdict": "Phishing",
+            "prob": 0.99995338
+          },
+          {
+            "label": "crypto_airdrop_gq",
+            "url": "http://free-crypto-airdrop.gq/claim",
+            "verdict": "Phishing",
+            "prob": 0.99998453
+          },
+          {
+            "label": "rich_bank_clone",
+            "url": "https://www.chase-secure-verify.com/login",
+            "verdict": "Phishing",
+            "prob": 0.99210697
+          },
+          {
+            "label": "rich_google_clone",
+            "url": "https://www.g00gle-signin.com",
+            "verdict": "Phishing",
+            "prob": 0.93493094
+          },
+          {
+            "label": "obfuscated_url_lure",
+            "url": "http://bank-alert.info/login%20verify%2Fauth?session=99182&token=ab12",
+            "verdict": "Phishing",
+            "prob": 0.99998368
+          },
+          {
+            "label": "subdomain_spoof",
+            "url": "https://secure.apple.verify.account-update.net/signin",
+            "verdict": "Phishing",
+            "prob": 0.99988682
+          },
+          {
+            "label": "minimal_dead_phish",
+            "url": "http://198.51.100.7/webscr",
+            "verdict": "Phishing",
+            "prob": 0.9999789
+          },
+          {
+            "label": "open_redirect_phish",
+            "url": "https://www.redirect-hub.com/url?q=https://steal-creds.xyz/login&sa=d",
+            "verdict": "Phishing",
+            "prob": 0.99997757
+          }
+        ]
+      }
+    },
+    "v2_no_lines": {
+      "features": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "PathLength",
+        "PathDepth",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "TrustSignals",
+        "PasswordNoCopyright",
+        "TLD"
+      ],
+      "n_features": 58,
+      "used_train_augmentation": false,
+      "threshold_selection": {
+        "chosen_threshold": 0.6,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.999373,
+        "val_fpr_at_chosen": 0.000324,
+        "val_tpr_at_chosen": 0.999186,
+        "global_f1_max_threshold": 0.6,
+        "global_f1_max": 0.999373,
+        "youden_j_threshold": 0.6,
+        "youden_j": 0.998861
+      },
+      "test_metrics": {
+        "threshold": 0.6,
+        "precision": 0.999749,
+        "recall": 0.998546,
+        "f1": 0.999147,
+        "roc_auc": 0.999993,
+        "pr_auc": 0.999991,
+        "fpr": 0.000185,
+        "fnr": 0.001454,
+        "confusion_matrix": {
+          "tn": 26960,
+          "fp": 5,
+          "fn": 29,
+          "tp": 19919
+        }
+      },
+      "external_eval": {
+        "live_legit_total": 12,
+        "live_legit_fp": 1,
+        "live_legit_fpr": 0.0833,
+        "live_legit_details": [
+          {
+            "url": "https://www.google.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.00020721
+          },
+          {
+            "url": "https://www.wikipedia.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 4.32e-05
+          },
+          {
+            "url": "https://github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.534e-05
+          },
+          {
+            "url": "https://www.github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.534e-05
+          },
+          {
+            "url": "https://www.bbc.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 4.68e-05
+          },
+          {
+            "url": "https://www.python.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.659e-05
+          },
+          {
+            "url": "https://www.mozilla.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.555e-05
+          },
+          {
+            "url": "https://www.mit.edu",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.641e-05
+          },
+          {
+            "url": "https://www.nasa.gov",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.437e-05
+          },
+          {
+            "url": "https://www.ietf.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.398e-05
+          },
+          {
+            "url": "https://www.w3.org",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.apache.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.366e-05
+          },
+          {
+            "url": "https://www.wikipedia.org/wiki/Phishing",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.python.org/downloads/",
+            "status": "ok (60/60)",
+            "verdict": "Phishing",
+            "prob": 0.8953639
+          }
+        ],
+        "phish_total": 10,
+        "phish_tp": 9,
+        "phish_recall": 0.9,
+        "phish_details": [
+          {
+            "label": "ip_paypal_lure",
+            "url": "http://192.0.2.45/paypal/login?account=verify&id=91",
+            "verdict": "Phishing",
+            "prob": 0.9999062
+          },
+          {
+            "label": "cred_harvest_xyz",
+            "url": "http://secure-account-update-verify.xyz/auth/signin",
+            "verdict": "Phishing",
+            "prob": 0.99960927
+          },
+          {
+            "label": "ms_spoof_top",
+            "url": "https://login-microsoft-secure.top/office365?user=test",
+            "verdict": "Phishing",
+            "prob": 0.99991522
+          },
+          {
+            "label": "crypto_airdrop_gq",
+            "url": "http://free-crypto-airdrop.gq/claim",
+            "verdict": "Phishing",
+            "prob": 0.99995492
+          },
+          {
+            "label": "rich_bank_clone",
+            "url": "https://www.chase-secure-verify.com/login",
+            "verdict": "Phishing",
+            "prob": 0.98082697
+          },
+          {
+            "label": "rich_google_clone",
+            "url": "https://www.g00gle-signin.com",
+            "verdict": "Legitimate",
+            "prob": 0.033293
+          },
+          {
+            "label": "obfuscated_url_lure",
+            "url": "http://bank-alert.info/login%20verify%2Fauth?session=99182&token=ab12",
+            "verdict": "Phishing",
+            "prob": 0.99997682
+          },
+          {
+            "label": "subdomain_spoof",
+            "url": "https://secure.apple.verify.account-update.net/signin",
+            "verdict": "Phishing",
+            "prob": 0.9991073
+          },
+          {
+            "label": "minimal_dead_phish",
+            "url": "http://198.51.100.7/webscr",
+            "verdict": "Phishing",
+            "prob": 0.9999762
+          },
+          {
+            "label": "open_redirect_phish",
+            "url": "https://www.redirect-hub.com/url?q=https://steal-creds.xyz/login&sa=d",
+            "verdict": "Phishing",
+            "prob": 0.99996724
+          }
+        ]
+      }
+    },
+    "v2_core_invariant": {
+      "features": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "TrustSignals",
+        "PasswordNoCopyright",
+        "TLD"
+      ],
+      "n_features": 56,
+      "used_train_augmentation": false,
+      "threshold_selection": {
+        "chosen_threshold": 0.3,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.999186,
+        "val_fpr_at_chosen": 0.000649,
+        "val_tpr_at_chosen": 0.999248,
+        "global_f1_max_threshold": 0.3,
+        "global_f1_max": 0.999186,
+        "youden_j_threshold": 0.3,
+        "youden_j": 0.9986
+      },
+      "test_metrics": {
+        "threshold": 0.3,
+        "precision": 0.999098,
+        "recall": 0.998947,
+        "f1": 0.999022,
+        "roc_auc": 0.999993,
+        "pr_auc": 0.999991,
+        "fpr": 0.000668,
+        "fnr": 0.001053,
+        "confusion_matrix": {
+          "tn": 26947,
+          "fp": 18,
+          "fn": 21,
+          "tp": 19927
+        }
+      },
+      "external_eval": {
+        "live_legit_total": 12,
+        "live_legit_fp": 0,
+        "live_legit_fpr": 0.0,
+        "live_legit_details": [
+          {
+            "url": "https://www.google.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.00019493
+          },
+          {
+            "url": "https://www.wikipedia.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 6.011e-05
+          },
+          {
+            "url": "https://github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.24e-05
+          },
+          {
+            "url": "https://www.github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.24e-05
+          },
+          {
+            "url": "https://www.bbc.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 5.537e-05
+          },
+          {
+            "url": "https://www.python.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 3.152e-05
+          },
+          {
+            "url": "https://www.mozilla.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.632e-05
+          },
+          {
+            "url": "https://www.mit.edu",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.166e-05
+          },
+          {
+            "url": "https://www.nasa.gov",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.506e-05
+          },
+          {
+            "url": "https://www.ietf.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.585e-05
+          },
+          {
+            "url": "https://www.w3.org",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.apache.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.32e-05
+          },
+          {
+            "url": "https://www.wikipedia.org/wiki/Phishing",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.python.org/downloads/",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.00011703
+          }
+        ],
+        "phish_total": 10,
+        "phish_tp": 8,
+        "phish_recall": 0.8,
+        "phish_details": [
+          {
+            "label": "ip_paypal_lure",
+            "url": "http://192.0.2.45/paypal/login?account=verify&id=91",
+            "verdict": "Phishing",
+            "prob": 0.99986635
+          },
+          {
+            "label": "cred_harvest_xyz",
+            "url": "http://secure-account-update-verify.xyz/auth/signin",
+            "verdict": "Phishing",
+            "prob": 0.99961217
+          },
+          {
+            "label": "ms_spoof_top",
+            "url": "https://login-microsoft-secure.top/office365?user=test",
+            "verdict": "Phishing",
+            "prob": 0.99982168
+          },
+          {
+            "label": "crypto_airdrop_gq",
+            "url": "http://free-crypto-airdrop.gq/claim",
+            "verdict": "Phishing",
+            "prob": 0.99994633
+          },
+          {
+            "label": "rich_bank_clone",
+            "url": "https://www.chase-secure-verify.com/login",
+            "verdict": "Legitimate",
+            "prob": 0.06814811
+          },
+          {
+            "label": "rich_google_clone",
+            "url": "https://www.g00gle-signin.com",
+            "verdict": "Legitimate",
+            "prob": 0.10593863
+          },
+          {
+            "label": "obfuscated_url_lure",
+            "url": "http://bank-alert.info/login%20verify%2Fauth?session=99182&token=ab12",
+            "verdict": "Phishing",
+            "prob": 0.99997425
+          },
+          {
+            "label": "subdomain_spoof",
+            "url": "https://secure.apple.verify.account-update.net/signin",
+            "verdict": "Phishing",
+            "prob": 0.99906558
+          },
+          {
+            "label": "minimal_dead_phish",
+            "url": "http://198.51.100.7/webscr",
+            "verdict": "Phishing",
+            "prob": 0.99997531
+          },
+          {
+            "label": "open_redirect_phish",
+            "url": "https://www.redirect-hub.com/url?q=https://steal-creds.xyz/login&sa=d",
+            "verdict": "Phishing",
+            "prob": 0.99997603
+          }
+        ]
+      }
+    },
+    "v2_core_no_tld": {
+      "features": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "TrustSignals",
+        "PasswordNoCopyright"
+      ],
+      "n_features": 54,
+      "used_train_augmentation": false,
+      "threshold_selection": {
+        "chosen_threshold": 0.4,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.998935,
+        "val_fpr_at_chosen": 0.00051,
+        "val_tpr_at_chosen": 0.998559,
+        "global_f1_max_threshold": 0.4,
+        "global_f1_max": 0.998935,
+        "youden_j_threshold": 0.4,
+        "youden_j": 0.99805
+      },
+      "test_metrics": {
+        "threshold": 0.4,
+        "precision": 0.999248,
+        "recall": 0.998596,
+        "f1": 0.998922,
+        "roc_auc": 0.999975,
+        "pr_auc": 0.999971,
+        "fpr": 0.000556,
+        "fnr": 0.001404,
+        "confusion_matrix": {
+          "tn": 26950,
+          "fp": 15,
+          "fn": 28,
+          "tp": 19920
+        }
+      },
+      "external_eval": {
+        "live_legit_total": 12,
+        "live_legit_fp": 0,
+        "live_legit_fpr": 0.0,
+        "live_legit_details": [
+          {
+            "url": "https://www.google.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 9.627e-05
+          },
+          {
+            "url": "https://www.wikipedia.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 6.016e-05
+          },
+          {
+            "url": "https://github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.356e-05
+          },
+          {
+            "url": "https://www.github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.356e-05
+          },
+          {
+            "url": "https://www.bbc.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 7.273e-05
+          },
+          {
+            "url": "https://www.python.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 5.57e-05
+          },
+          {
+            "url": "https://www.mozilla.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 3.554e-05
+          },
+          {
+            "url": "https://www.mit.edu",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 3.004e-05
+          },
+          {
+            "url": "https://www.nasa.gov",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.314e-05
+          },
+          {
+            "url": "https://www.ietf.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.66e-05
+          },
+          {
+            "url": "https://www.w3.org",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.apache.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.229e-05
+          },
+          {
+            "url": "https://www.wikipedia.org/wiki/Phishing",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.python.org/downloads/",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.00025757
+          }
+        ],
+        "phish_total": 10,
+        "phish_tp": 8,
+        "phish_recall": 0.8,
+        "phish_details": [
+          {
+            "label": "ip_paypal_lure",
+            "url": "http://192.0.2.45/paypal/login?account=verify&id=91",
+            "verdict": "Phishing",
+            "prob": 0.99989753
+          },
+          {
+            "label": "cred_harvest_xyz",
+            "url": "http://secure-account-update-verify.xyz/auth/signin",
+            "verdict": "Phishing",
+            "prob": 0.99968947
+          },
+          {
+            "label": "ms_spoof_top",
+            "url": "https://login-microsoft-secure.top/office365?user=test",
+            "verdict": "Phishing",
+            "prob": 0.99986268
+          },
+          {
+            "label": "crypto_airdrop_gq",
+            "url": "http://free-crypto-airdrop.gq/claim",
+            "verdict": "Phishing",
+            "prob": 0.99994475
+          },
+          {
+            "label": "rich_bank_clone",
+            "url": "https://www.chase-secure-verify.com/login",
+            "verdict": "Legitimate",
+            "prob": 0.04788189
+          },
+          {
+            "label": "rich_google_clone",
+            "url": "https://www.g00gle-signin.com",
+            "verdict": "Legitimate",
+            "prob": 0.07804397
+          },
+          {
+            "label": "obfuscated_url_lure",
+            "url": "http://bank-alert.info/login%20verify%2Fauth?session=99182&token=ab12",
+            "verdict": "Phishing",
+            "prob": 0.99997048
+          },
+          {
+            "label": "subdomain_spoof",
+            "url": "https://secure.apple.verify.account-update.net/signin",
+            "verdict": "Phishing",
+            "prob": 0.99844728
+          },
+          {
+            "label": "minimal_dead_phish",
+            "url": "http://198.51.100.7/webscr",
+            "verdict": "Phishing",
+            "prob": 0.9999768
+          },
+          {
+            "label": "open_redirect_phish",
+            "url": "https://www.redirect-hub.com/url?q=https://steal-creds.xyz/login&sa=d",
+            "verdict": "Phishing",
+            "prob": 0.99996374
+          }
+        ]
+      }
+    },
+    "v2_core_aug": {
+      "features": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "TrustSignals",
+        "PasswordNoCopyright",
+        "TLD"
+      ],
+      "n_features": 56,
+      "used_train_augmentation": true,
+      "threshold_selection": {
+        "chosen_threshold": 0.3,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.999123,
+        "val_fpr_at_chosen": 0.000788,
+        "val_tpr_at_chosen": 0.999311,
+        "global_f1_max_threshold": 0.3,
+        "global_f1_max": 0.999123,
+        "youden_j_threshold": 0.3,
+        "youden_j": 0.998523
+      },
+      "test_metrics": {
+        "threshold": 0.3,
+        "precision": 0.999048,
+        "recall": 0.999098,
+        "f1": 0.999073,
+        "roc_auc": 0.999994,
+        "pr_auc": 0.999992,
+        "fpr": 0.000705,
+        "fnr": 0.000902,
+        "confusion_matrix": {
+          "tn": 26946,
+          "fp": 19,
+          "fn": 18,
+          "tp": 19930
+        }
+      },
+      "external_eval": {
+        "live_legit_total": 12,
+        "live_legit_fp": 0,
+        "live_legit_fpr": 0.0,
+        "live_legit_details": [
+          {
+            "url": "https://www.google.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.00013084
+          },
+          {
+            "url": "https://www.wikipedia.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 3.706e-05
+          },
+          {
+            "url": "https://github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.933e-05
+          },
+          {
+            "url": "https://www.github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.933e-05
+          },
+          {
+            "url": "https://www.bbc.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 4.238e-05
+          },
+          {
+            "url": "https://www.python.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 3.027e-05
+          },
+          {
+            "url": "https://www.mozilla.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.829e-05
+          },
+          {
+            "url": "https://www.mit.edu",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.542e-05
+          },
+          {
+            "url": "https://www.nasa.gov",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.653e-05
+          },
+          {
+            "url": "https://www.ietf.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.401e-05
+          },
+          {
+            "url": "https://www.w3.org",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.apache.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.457e-05
+          },
+          {
+            "url": "https://www.wikipedia.org/wiki/Phishing",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.python.org/downloads/",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.00024969
+          }
+        ],
+        "phish_total": 10,
+        "phish_tp": 10,
+        "phish_recall": 1.0,
+        "phish_details": [
+          {
+            "label": "ip_paypal_lure",
+            "url": "http://192.0.2.45/paypal/login?account=verify&id=91",
+            "verdict": "Phishing",
+            "prob": 0.99991722
+          },
+          {
+            "label": "cred_harvest_xyz",
+            "url": "http://secure-account-update-verify.xyz/auth/signin",
+            "verdict": "Phishing",
+            "prob": 0.99972883
+          },
+          {
+            "label": "ms_spoof_top",
+            "url": "https://login-microsoft-secure.top/office365?user=test",
+            "verdict": "Phishing",
+            "prob": 0.99990536
+          },
+          {
+            "label": "crypto_airdrop_gq",
+            "url": "http://free-crypto-airdrop.gq/claim",
+            "verdict": "Phishing",
+            "prob": 0.9999601
+          },
+          {
+            "label": "rich_bank_clone",
+            "url": "https://www.chase-secure-verify.com/login",
+            "verdict": "Phishing",
+            "prob": 0.40185279
+          },
+          {
+            "label": "rich_google_clone",
+            "url": "https://www.g00gle-signin.com",
+            "verdict": "Phishing",
+            "prob": 0.86857024
+          },
+          {
+            "label": "obfuscated_url_lure",
+            "url": "http://bank-alert.info/login%20verify%2Fauth?session=99182&token=ab12",
+            "verdict": "Phishing",
+            "prob": 0.99997658
+          },
+          {
+            "label": "subdomain_spoof",
+            "url": "https://secure.apple.verify.account-update.net/signin",
+            "verdict": "Phishing",
+            "prob": 0.99887742
+          },
+          {
+            "label": "minimal_dead_phish",
+            "url": "http://198.51.100.7/webscr",
+            "verdict": "Phishing",
+            "prob": 0.99997772
+          },
+          {
+            "label": "open_redirect_phish",
+            "url": "https://www.redirect-hub.com/url?q=https://steal-creds.xyz/login&sa=d",
+            "verdict": "Phishing",
+            "prob": 0.99996445
+          }
+        ]
+      }
+    },
+    "v2_core_no_tld_aug": {
+      "features": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "DomainHyphens",
+        "DomainDigits",
+        "DomainEntropy",
+        "HasSensitiveWord",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef",
+        "TotalRefs",
+        "ExternalRefRatio",
+        "EmptyRefRatio",
+        "ResourceCount",
+        "TrustSignals",
+        "PasswordNoCopyright"
+      ],
+      "n_features": 54,
+      "used_train_augmentation": true,
+      "threshold_selection": {
+        "chosen_threshold": 0.3,
+        "rule": "max_f1_subject_to_fpr_le_0.005",
+        "val_f1_at_chosen": 0.998873,
+        "val_fpr_at_chosen": 0.00088,
+        "val_tpr_at_chosen": 0.998935,
+        "global_f1_max_threshold": 0.3,
+        "global_f1_max": 0.998873,
+        "youden_j_threshold": 0.3,
+        "youden_j": 0.998055
+      },
+      "test_metrics": {
+        "threshold": 0.3,
+        "precision": 0.998997,
+        "recall": 0.998997,
+        "f1": 0.998997,
+        "roc_auc": 0.999976,
+        "pr_auc": 0.999973,
+        "fpr": 0.000742,
+        "fnr": 0.001003,
+        "confusion_matrix": {
+          "tn": 26945,
+          "fp": 20,
+          "fn": 20,
+          "tp": 19928
+        }
+      },
+      "external_eval": {
+        "live_legit_total": 12,
+        "live_legit_fp": 0,
+        "live_legit_fpr": 0.0,
+        "live_legit_details": [
+          {
+            "url": "https://www.google.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.00013017
+          },
+          {
+            "url": "https://www.wikipedia.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 5.227e-05
+          },
+          {
+            "url": "https://github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.201e-05
+          },
+          {
+            "url": "https://www.github.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.201e-05
+          },
+          {
+            "url": "https://www.bbc.com",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 7.94e-05
+          },
+          {
+            "url": "https://www.python.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 5.919e-05
+          },
+          {
+            "url": "https://www.mozilla.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 3.52e-05
+          },
+          {
+            "url": "https://www.mit.edu",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 3.476e-05
+          },
+          {
+            "url": "https://www.nasa.gov",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.093e-05
+          },
+          {
+            "url": "https://www.ietf.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 1.633e-05
+          },
+          {
+            "url": "https://www.w3.org",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.apache.org",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 2.154e-05
+          },
+          {
+            "url": "https://www.wikipedia.org/wiki/Phishing",
+            "status": "skipped (http_error)",
+            "verdict": "SKIPPED",
+            "prob": null
+          },
+          {
+            "url": "https://www.python.org/downloads/",
+            "status": "ok (60/60)",
+            "verdict": "Legitimate",
+            "prob": 0.00062257
+          }
+        ],
+        "phish_total": 10,
+        "phish_tp": 9,
+        "phish_recall": 0.9,
+        "phish_details": [
+          {
+            "label": "ip_paypal_lure",
+            "url": "http://192.0.2.45/paypal/login?account=verify&id=91",
+            "verdict": "Phishing",
+            "prob": 0.99991488
+          },
+          {
+            "label": "cred_harvest_xyz",
+            "url": "http://secure-account-update-verify.xyz/auth/signin",
+            "verdict": "Phishing",
+            "prob": 0.99967765
+          },
+          {
+            "label": "ms_spoof_top",
+            "url": "https://login-microsoft-secure.top/office365?user=test",
+            "verdict": "Phishing",
+            "prob": 0.99989513
+          },
+          {
+            "label": "crypto_airdrop_gq",
+            "url": "http://free-crypto-airdrop.gq/claim",
+            "verdict": "Phishing",
+            "prob": 0.99995065
+          },
+          {
+            "label": "rich_bank_clone",
+            "url": "https://www.chase-secure-verify.com/login",
+            "verdict": "Legitimate",
+            "prob": 0.2105888
+          },
+          {
+            "label": "rich_google_clone",
+            "url": "https://www.g00gle-signin.com",
+            "verdict": "Phishing",
+            "prob": 0.91320844
+          },
+          {
+            "label": "obfuscated_url_lure",
+            "url": "http://bank-alert.info/login%20verify%2Fauth?session=99182&token=ab12",
+            "verdict": "Phishing",
+            "prob": 0.99997955
+          },
+          {
+            "label": "subdomain_spoof",
+            "url": "https://secure.apple.verify.account-update.net/signin",
+            "verdict": "Phishing",
+            "prob": 0.9985577
+          },
+          {
+            "label": "minimal_dead_phish",
+            "url": "http://198.51.100.7/webscr",
+            "verdict": "Phishing",
+            "prob": 0.99997969
+          },
+          {
+            "label": "open_redirect_phish",
+            "url": "https://www.redirect-hub.com/url?q=https://steal-creds.xyz/login&sa=d",
+            "verdict": "Phishing",
+            "prob": 0.99995217
+          }
+        ]
+      }
+    }
+  }
+}
